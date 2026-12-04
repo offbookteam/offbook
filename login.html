@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Log in · Offbook</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="scene" aria-hidden="true">
+  <div class="book" id="book">
+    <div class="half l"><div class="lines"></div></div>
+    <div class="half r"><div class="lines"></div><div class="stamp"><span>Off</span><span>the</span><span>Book</span></div></div>
+    <div id="leaves"></div>
+    <div class="edge r"></div><div class="edge b"></div>
+    <div class="cover"><i></i></div>
+  </div>
+</div>
+<section class="login" id="login" aria-label="Log in">
+  <h2>Welcome back</h2><p>Open the book where you left off.</p>
+  <form id="form" novalidate>
+    <label for="em">Username</label><input id="em" autocomplete="username">
+    <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">
+    <button class="btn" type="submit">Log in</button>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+  </form>
+  <a class="back" href="index.html" title="Back to home" aria-label="Back to home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg></a>
+</section>
+<script src="js/data.js"></script>
+<script src="js/common.js" data-root=""></script>
+<script src="js/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+/* Offbook login page: the opening/closing book animation + the login form. */
+const S=b=>`<svg viewBox="0 0 270 150" fill="none" stroke="#0d0d0f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`,D=(x,y)=>`<circle cx="${x}" cy="${y}" r="4.5" fill="#7a12ff" stroke="none"/>`;
+const PG=[
+['PYTHON','Core',`<code>for day in range(30):
+    skill.practice()
+    if stuck: ask()
+print("built it")</code>`,'Loops: do it again, a little better.'],
+['CYBERSECURITY','Stay safe online',S(`<path d="M135 12l62 20v46c0 36-26 56-62 66-36-10-62-30-62-66V32z"/><path d="M108 76l20 20 36-40"/>`),'Long passphrase + 2-step login = strong.'],
+['NETWORKING','Packets',S(`<path d="M135 40L50 110M135 40l85 70M50 110h170M135 40v35"/>`+[[135,40],[50,110],[220,110],[135,75]].map(a=>D(...a)).join('')),'Device → router → internet → server'],
+['BLENDER','Mesh basics',S(`<path d="M50 70h90v80H50zM95 30h90v80H95zM50 70l45-40M140 70l45-40M50 150l45-40M140 150l45-40"/>`+[[50,70],[140,70],[50,150],[140,150],[95,30],[185,30],[95,110],[185,110]].map(a=>D(...a)).join('')),'Tab → Edit mode · E → extrude · S → scale'],
+['ANIMATION','Keyframes',S(`<path d="M15 128h240M25 125C45 20 85 20 105 125M105 125c14-58 38-58 52 0M157 125c9-30 25-30 34 0"/>`+D(105,125)+D(157,125)),'Squash, stretch, then settle.'],
+['GAME DEV','Unity + C#',`<code>void Update(){
+  if(Input.GetKeyDown("space"))
+    Jump();
+}</code>`,'Every frame: read input, move, draw.'],
+['VIDEO EDITING','Cut & pace',S(`<rect x="15" y="25" width="240" height="40" rx="8"/><path d="M75 25v40M150 25v40M205 25v40M110 10v120"/><rect x="15" y="85" width="140" height="30" rx="8"/><rect x="165" y="85" width="90" height="30" rx="8"/>`+D(110,10)),'Cut on action. Keep the beat.'],
+['TYPING','Home row',S([0,1,2].map(r=>Array.from({length:7-r},(_,c)=>`<rect x="${20+c*34+r*12}" y="${15+r*38}" width="28" height="30" rx="6"/>`).join('')).join('')+D(60,70)+D(94,70)+D(196,70)),'A S D F · J K L ; — eyes up!'],
+['WORKSPACE','Docs & Sheets',S(`<rect x="30" y="15" width="210" height="120" rx="8"/><path d="M30 45h210M30 75h210M30 105h210M100 15v120M170 15v120"/>`+D(135,60)),'=SUM(B2:B9) — let the sheet do the math.'],
+['GRAPHICS','Layout',S(`<circle cx="70" cy="75" r="40"/><rect x="115" y="35" width="80" height="80" rx="8"/><path d="M205 115l30-70 30 70z"/>`),'Contrast · Align · Repeat · Space'],
+['WEB','HTML + CSS',`<code>&lt;button class="go"&gt;
+  Learn
+&lt;/button&gt;
+.go{border-radius:99px}</code>`,'Tags shape it. Styles dress it.'],
+['C / C++','Pointers',`<code>int x = 5;
+int *p = &amp;x;
+printf("%d", *p);</code>`,'A pointer holds an address.'],
+['LINUX','Command line',`<code>$ ls -la
+$ cd ~/lab
+$ chmod +x run.sh
+$ ./run.sh</code>`,'Small commands, chained together.'],
+['AI / ML','Prompt it',(()=>{const L=[[40,[30,75,120]],[135,[20,55,95,130]],[230,[50,100]]];let p='',d='';for(let k=0;k<2;k++)for(const a of L[k][1])for(const c of L[k+1][1])p+=`M${L[k][0]} ${a}L${L[k+1][0]} ${c}`;L.forEach(l=>l[1].forEach(y=>d+=D(l[0],y)));return S(`<path d="${p}" stroke-width="1.2"/>`+d)})(),'Be specific: role · task · format'],
+['APP DEV','Screens',S(`<rect x="95" y="8" width="80" height="134" rx="14"/><path d="M125 20h20M110 45h50v30h-50zM110 92h22M110 106h36"/>`+D(135,128)),'Screen → tap → state → new screen']];
+const pg=i=>{const[a,b,c,d]=PG[i%PG.length];return `<div class="pg"><h4><span>${a}</span><em>${b}</em></h4>${c}<small>${d}</small></div>`};
+const book=$('book');
+document.querySelector('.half.l').innerHTML=pg(0);
+$('leaves').innerHTML=Array.from({length:7},(_,i)=>`<div class="leaf" style="--i:${i}"><div class="f">${pg(2*i+1)}</div><div class="b">${pg(2*i+2)}</div></div>`).join('');
+document.querySelectorAll('.login :is(h2,p,label,input,.btn,.msg,.back)').forEach((e,i)=>e.style.setProperty('--k',i));
+
+// Animation: open book -> close it -> slide the login form onto the cover.
+(async()=>{b.classList.add('stage');await wait(450);
+  book.classList.add('closing');await wait(1300);
+  book.classList.add('shut','center');await wait(650);
+  b.classList.add('login-on');setTimeout(()=>$('em').focus(),600)})();
+
+// Login
+const set=(x,c)=>{const m=$('msg');m.textContent=x;m.className='msg '+c};
+$('form').addEventListener('submit',e=>{e.preventDefault();
+  const v=$('em').value.trim(),p=$('pw').value;
+  if(!v||!p)return set('Please enter your username and password.','err');
+  if(USERS[v.toLowerCase()]!==p)return set('Wrong username or password.','err');
+  Auth.login(v.toLowerCase());
+  set('Success! Opening your skills…','ok');
+  const n=new URLSearchParams(location.search).get('next')||'';
+  const dest=/^(skill\/)?[a-z0-9-]+\.html(\?skill=[a-z0-9-]+)?$/.test(n)?n:'skills.html';
+  setTimeout(()=>{location.href=dest},700)});
