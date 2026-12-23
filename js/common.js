@@ -16,13 +16,13 @@ const BG=`<svg class="bg" aria-hidden="true"><defs><pattern id="ic" width="260" 
 (()=>{
 const ic=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const user=Auth.user();
-const L=[['index.html','Home','<path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/>'],['skills.html','Skills','<path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/>'],['blog.html','Blog','<path d="M4 19V5h16v14zM8 9h8M8 13h8M8 17h5"/>']];
+const L=[['index.html','Home','<path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/>'],['skills.html','Skills','<path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/>'],['blog/','Blog','<path d="M4 19V5h16v14zM8 9h8M8 13h8M8 17h5"/>']];
 if(user)L.push(['dashboard.html','Dashboard','<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>']);
 L.push(['about.html','About','<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>']);
 if(!user)L.push(['login.html','Log in','<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>']);
 const page=[...b.children].filter(n=>n.tagName!=='SCRIPT');
 const shell=document.createElement('div');shell.className='desk';
-shell.innerHTML=`<div class="window">${BG}<header><button class="logo" id="logo" aria-expanded="false" aria-controls="menu" aria-label="Offbook — open menu"><img alt="Offbook" src="${R}assets/logo.png"></button><button class="theme" id="theme" aria-label="Toggle light/dark theme">☾</button></header><div class="scrim" id="scrim"></div><nav class="menu" id="menu" aria-label="Main menu"><button class="x" id="close" aria-label="Close menu">×</button>${L.map(l=>`<a href="${R}${l[0]}" data-t="${l[1]}" aria-label="${l[1]}">${ic(l[2])}</a>`).join('')}</nav><footer><a href="${R}index.html">© <span id="yr"></span> Offbook</a><a href="${R}skills.html">Skills</a><a href="${R}blog.html">Blog</a><a href="${R}about.html">About</a></footer></div>`;
+shell.innerHTML=`<div class="window">${BG}<header><button class="logo" id="logo" aria-expanded="false" aria-controls="menu" aria-label="Offbook — open menu"><img alt="Offbook" src="${R}assets/logo.png"></button><button class="theme" id="theme" aria-label="Toggle light/dark theme">☾</button></header><div class="scrim" id="scrim"></div><nav class="menu" id="menu" aria-label="Main menu"><button class="x" id="close" aria-label="Close menu">×</button>${L.map(l=>`<a href="${R}${l[0]}" data-t="${l[1]}" aria-label="${l[1]}">${ic(l[2])}</a>`).join('')}</nav><footer><a href="${R}index.html">© <span id="yr"></span> Offbook</a><a href="${R}skills.html">Skills</a><a href="${R}blog/">Blog</a><a href="${R}about.html">About</a></footer></div>`;
 b.prepend(shell);const win=shell.firstChild,foot=win.querySelector('footer');page.forEach(n=>win.insertBefore(n,foot));
 $('yr').textContent=new Date().getFullYear();
 const setMenu=o=>{b.classList.toggle('menu-open',o);$('logo').setAttribute('aria-expanded',o)};
