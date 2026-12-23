@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Offbook backend: serves the site, a JSON API, SQLite storage and the student XML file.
 
-Run the site:   python server.py            (http://127.0.0.1:8000, set OFFBOOK_PORT / OFFBOOK_HOST to change)
+Run the site:   python server.py            (http://127.0.0.1:8000; on Render it uses $PORT and 0.0.0.0)
+Env vars: OFFBOOK_DATA (data folder, use a persistent disk), OFFBOOK_TEACHER_USER / OFFBOOK_TEACHER_PASSWORD (first run),
+          OFFBOOK_DEMO=1 (seed demo students), OFFBOOK_TRUST_PROXY=1 (behind a proxy other than Render), OFFBOOK_SECURE=1
 Manage users:   python server.py adduser | passwd <user> | deluser <user> | list
 Standard library only (Python 3.7+).
 """
@@ -14,10 +16,12 @@ from pathlib import Path
 from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parent
-DATA = ROOT / "data"
+DATA = Path(os.environ.get("OFFBOOK_DATA") or ROOT / "data").resolve()  # point at a persistent disk in production
+ON_RENDER = bool(os.environ.get("RENDER"))
+TRUST_PROXY = ON_RENDER or os.environ.get("OFFBOOK_TRUST_PROXY") == "1"
 DB_PATH, XML_PATH = DATA / "offbook.db", DATA / "students.xml"
 SESSION_TTL, MAX_BODY = 12 * 3600, 256 * 1024
-SECURE_COOKIE = os.environ.get("OFFBOOK_SECURE") == "1"  # set to 1 when served over HTTPS
+SECURE_COOKIE = ON_RENDER or os.environ.get("OFFBOOK_SECURE") == "1"  # always on behind Render (HTTPS)
 SKILLS = {
     "cybersecurity": "Cybersecurity", "networking": "Networking", "3d-modelling": "3D Modelling",
     "animation": "Animation", "game-dev": "Game Development", "video-editing": "Video Editing",
@@ -185,19 +189,27 @@ def init_db():
         con.executescript(SCHEMA)
         if con.execute("SELECT COUNT(*) c FROM users").fetchone()["c"]:
             return
-        create_user(con, "dru", "1234567890", "teacher", "Dru")
+        tpw, tuser = os.environ.get("OFFBOOK_TEACHER_PASSWORD"), os.environ.get("OFFBOOK_TEACHER_USER", "dru").strip().lower()
+        if ON_RENDER and not tpw:
+            sys.exit("Set the OFFBOOK_TEACHER_PASSWORD environment variable (min 8 characters) before the first start.")
+        if tpw and not 8 <= len(tpw) <= 128:
+            sys.exit("OFFBOOK_TEACHER_PASSWORD must be 8-128 characters.")
+        create_user(con, tuser, tpw or "1234567890", "teacher", tuser.title())
+        demo = not tpw or os.environ.get("OFFBOOK_DEMO") == "1"  # demo students: local runs only, unless OFFBOOK_DEMO=1
         lines = ["Initial demo student logins (delete this file once you have noted them):"]
-        for name, grade, prog in SAMPLE:
+        for name, grade, prog in (SAMPLE if demo else []):
             un, pw = name.lower().replace(" ", "."), secrets.token_urlsafe(9)
             uid = create_user(con, un, pw, "student", name, grade, "Offbook Demo School")
             save_blob(con, uid, {"H": list(prog), "P": prog, "G": "6-8" if grade <= 8 else "9-12", "X": {}})
             lines.append("%s  %s" % (un, pw))
-        cred = DATA / "initial_credentials.txt"
-        cred.write_text("\n".join(lines) + "\n")
-        os.chmod(cred, 0o600)
+        if demo:
+            cred = DATA / "initial_credentials.txt"
+            cred.write_text("\n".join(lines) + "\n")
+            os.chmod(cred, 0o600)
     sync_xml()
-    print("First run: created teacher 'dru' (password 1234567890 - change it with: python server.py passwd dru)")
-    print("and %d demo students; their passwords are in data/initial_credentials.txt" % len(SAMPLE))
+    print("First run: created teacher '%s'%s" % (tuser, "" if tpw else " (password 1234567890 - change it with: python server.py passwd dru)"))
+    if demo:
+        print("and %d demo students; their passwords are in %s" % (len(SAMPLE), DATA / "initial_credentials.txt"))
 
 
 # ---------------------------------------------------------------- HTTP
@@ -231,6 +243,11 @@ class Handler(BaseHTTPRequestHandler):
         if not isinstance(o, dict):
             raise ApiError(400, "Bad request.")
         return o
+
+    def client_ip(self):
+        # Behind a proxy, the right-most X-Forwarded-For entry is the one the proxy itself added (cannot be spoofed).
+        xff = self.headers.get("X-Forwarded-For", "")
+        return xff.split(",")[-1].strip() if TRUST_PROXY and xff else self.client_address[0]
 
     def _cookie(self, tok, age):
         secure = SECURE_COOKIE or self.headers.get("X-Forwarded-Proto") == "https"
@@ -312,7 +329,7 @@ class Handler(BaseHTTPRequestHandler):
     def _login(self, con):
         o = self._body()
         un, pw, role = str(o.get("username", "")).strip().lower()[:64], str(o.get("password", ""))[:256], o.get("role")
-        ip = self.client_address[0]
+        ip = self.client_ip()
         k1, k2 = ip + "|" + un, "ip:" + ip
         if throttled(k1) or throttled(k2):
             raise ApiError(429, "Too many attempts. Try again in a few minutes.")
@@ -342,7 +359,7 @@ class Handler(BaseHTTPRequestHandler):
             parts = f.relative_to(ROOT).parts
         except ValueError:
             return self._send(404, b"Not found")
-        if f.suffix.lower() not in STATIC_OK or parts[0] == "data" or any(p.startswith(".") for p in parts) or not f.is_file():
+        if f.suffix.lower() not in STATIC_OK or DATA in f.parents or any(p.startswith(".") for p in parts) or not f.is_file():
             return self._send(404, b"Not found")
         self._send(200, f.read_bytes(), mimetypes.guess_type(f.name)[0] or "application/octet-stream", [("Cache-Control", "no-cache")])
 
@@ -384,7 +401,8 @@ if __name__ == "__main__":
         cli(sys.argv[1], sys.argv[2:])
     else:
         init_db()
-        host, port = os.environ.get("OFFBOOK_HOST", "127.0.0.1"), int(os.environ.get("OFFBOOK_PORT", "8000"))
+        port = int(os.environ.get("PORT") or os.environ.get("OFFBOOK_PORT") or 8000)  # Render sets PORT
+        host = os.environ.get("OFFBOOK_HOST") or ("0.0.0.0" if os.environ.get("PORT") else "127.0.0.1")
         print("Offbook running at http://%s:%d  (Ctrl+C to stop)" % (host, port))
         try:
             ThreadingHTTPServer((host, port), Handler).serve_forever()
