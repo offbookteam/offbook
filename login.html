@@ -24,6 +24,11 @@
   <form id="form" novalidate>
     <label for="em">Username</label><input id="em" autocomplete="username">
     <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">
+    <label for="role">Login as</label>
+    <select id="role" aria-label="Login as">
+      <option value="student" selected>Student</option>
+      <option value="teacher">Teacher</option>
+    </select>
     <button class="btn" type="submit">Log in</button>
     <div class="msg" id="msg" role="status" aria-live="polite"></div>
   </form>

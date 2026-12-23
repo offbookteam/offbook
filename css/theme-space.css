@@ -1,0 +1,81 @@
+/* Offbook space theme (always dark). The animated sky lives in js/space.js. */
+:root,:root[data-theme="light"],:root[data-theme="dark"]{
+  --outer:#01020a;--win:#04061a;--card:#0b0f33;--page:#0b0f33;--ink:#eef1ff;--mute:#9aa5d6;
+  --p:#7b6cff;--p2:#5d4cf2;--soft:#121743;--line:rgba(143,170,255,.2);
+  --star:#ffc46b;--teal:#2dd4bf;color-scheme:dark}
+body{background:#01020a}
+#sp{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.window{background:#04061a}
+.window::before{display:none}
+.window::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(130% 110% at 50% 35%,transparent 60%,rgba(1,2,10,.6))}
+.bg{display:none}
+#app,#app.min,.blog-page,.panel{background:transparent;z-index:12}
+.desk{background:linear-gradient(135deg,#7b6cff 0%,#2b2f9e 55%,#13c4b0 130%);box-shadow:0 24px 70px rgba(60,50,200,.4)}
+
+/* type */
+.hero h1,.big,.hb h2,.blog-heading h1,.about h2,.panel h2,.login h2{font-family:Syne,Sora,sans-serif;font-weight:600;letter-spacing:-.015em}
+.big{font-size:clamp(24px,3.6vw,42px)}.hb h2{font-size:clamp(22px,3.4vw,38px)}
+.blog-heading h1{font-size:clamp(30px,4.4vw,58px)}.about h2,.panel h2{font-size:clamp(26px,4.2vw,50px)}.login h2{font-size:26px}
+
+/* header / menu */
+.logo{box-shadow:0 0 0 1px var(--line),0 0 24px rgba(123,108,255,.6)}
+.menu{background:rgba(4,6,26,.92);backdrop-filter:blur(12px)}
+.menu a:hover,.menu a:focus-visible{background:var(--p);box-shadow:0 0 20px rgba(123,108,255,.65)}
+
+/* home: quote under a light sweep, planet rising below */
+.hero{padding-bottom:clamp(90px,20vh,200px)}
+.hero h1{font-size:clamp(21px,3.5vw,50px);line-height:1.22;max-width:21em;text-shadow:0 2px 24px #02030c;animation:sweep 2.2s .3s cubic-bezier(.3,.7,.2,1) both}
+.hero h1 span{color:var(--star);text-shadow:0 0 28px rgba(255,196,107,.45),0 2px 24px #02030c}
+.hero .by{color:var(--mute);animation:sweep 1.4s 1.5s both}
+.hero .btn{animation:sweep 1.4s 1.9s both}
+@keyframes sweep{from{clip-path:inset(0 100% 0 0);opacity:.2}to{clip-path:inset(0 -10% 0 0)}}
+.btn{background:linear-gradient(135deg,#8b7dff,#4f9bff);color:#fff;box-shadow:0 10px 30px rgba(100,110,255,.5)}
+.btn:hover{background:linear-gradient(135deg,#ffd58a,#ffb347);color:#1a1000}
+footer,footer a{color:var(--mute)}
+
+/* glass panels, kept colourful per skill */
+.card,.pt,.sp,.side,.nt,.dc,.wb,.nx{border-radius:14px;--c:hsl(var(--h,265) 78% 64%)}
+.card,.pt,.sp,.side,.nt,.dc,.wb{background:rgba(9,12,40,.55);backdrop-filter:blur(10px);border:1px solid var(--line)}
+.card::before,.pt::before,.nx::before{content:"";position:absolute;left:14px;right:14px;top:0;height:2px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--c),transparent)}
+.pt{position:relative}.nx{position:relative;overflow:hidden;background:rgba(9,12,40,.6);border-color:var(--c)}
+.card:hover,.pt:hover{border-color:var(--c);box-shadow:0 0 30px color-mix(in srgb,var(--c) 38%,transparent)}
+.card .tg{background:var(--c);color:#06082a;border-radius:99px}
+.rg{background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0)}.rg i{background:#060826}
+.hb{border-radius:14px;border:1px solid var(--line);background:
+  radial-gradient(1.3px 1.3px at 16% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 60% 76%,#ffe2b5,transparent),radial-gradient(1.2px 1.2px at 44% 20%,#cfe0ff,transparent),
+  radial-gradient(circle 70px at 90% 55%,#7b8cff 0,#2b3aa8 55%,#0a0f3a 72%,transparent 73%),
+  radial-gradient(70% 100% at 100% 0%,rgba(123,108,255,.45),transparent 60%),
+  radial-gradient(60% 80% at 0% 100%,rgba(45,212,191,.2),transparent 55%),
+  linear-gradient(135deg,#070a2a,#141a63);box-shadow:0 0 60px rgba(80,70,220,.25)}
+.hb::after{display:none}
+.st div{border-radius:10px;background:rgba(255,255,255,.08);border-color:var(--line)}
+.bar i{background:linear-gradient(90deg,#7b6cff,#4f9bff,#2dd4bf);box-shadow:0 0 14px rgba(90,140,255,.6)}
+.wp{fill:rgba(123,108,255,.3);stroke:#9a8dff}.wv{fill:var(--star)}.wd{stroke:#060826}
+.wk .on i{background:linear-gradient(135deg,#ffd58a,#ff8a3c)}
+.bd.on{background:linear-gradient(160deg,rgba(255,196,107,.18),#0b0f33);border-color:rgba(255,196,107,.55)}
+.vw{background:radial-gradient(90% 100% at 20% 0%,color-mix(in srgb,hsl(var(--h) 80% 55%) 40%,#02030c),#02030c)}
+.toast{background:var(--star);color:#1a1000}
+.mc{color:#a99bff;border-color:#a99bff}
+
+/* login book: mission logbook */
+.half,.leaf>div{background:#eef0ff}
+.lines{background:repeating-linear-gradient(transparent 0 25px,#c4c9ea 25px 26px)}
+.leaf .f{background:linear-gradient(90deg,#c9cdee,#eef0ff 18%)}.leaf .b{background:linear-gradient(270deg,#c9cdee,#eef0ff 18%)}
+.cover{background:linear-gradient(90deg,rgba(0,0,0,.45) 0 14px,rgba(255,255,255,.14) 14px 16px,rgba(0,0,0,.2) 16px 26px,transparent 38px),radial-gradient(circle 62px at 66% 30%,#8da0ff 0,#33429f 60%,#0a1040 76%,transparent 77%),radial-gradient(90% 60% at 100% 0%,rgba(123,108,255,.5),transparent 65%),linear-gradient(160deg,#1c2468,#0c1140 58%,#05071c)}
+.cover::after{border-color:rgba(255,196,107,.6)}
+.login h2{background:linear-gradient(90deg,#fff,#ffd99a);-webkit-background-clip:text;background-clip:text}
+
+/* blog: each post is a small planet */
+.blog-kicker{color:var(--star)}
+.blog-card{border-radius:14px;background:rgba(9,12,40,.6);backdrop-filter:blur(10px)}
+.blog-card:hover{box-shadow:0 0 34px rgba(100,100,255,.35)}
+.blog-art{color:#fff}
+.lavender{--rc:#8b7dff}.blue{--rc:#4f9bff}.peach{--rc:#ff9a5c}.green{--rc:#2dd4bf}.pink{--rc:#ff6fb5}.yellow{--rc:#ffc46b}
+.lavender .blog-art,.blue .blog-art,.peach .blog-art,.green .blog-art,.pink .blog-art,.yellow .blog-art{background:
+  radial-gradient(circle 30px at calc(74% - 12px) calc(46% - 12px),rgba(255,255,255,.38),transparent 70%),
+  radial-gradient(circle 46px at 74% 46%,var(--rc) 0,color-mix(in srgb,var(--rc) 35%,#000) 72%,transparent 73%),
+  linear-gradient(160deg,#0b0f33,#04061a)}
+.blog-add{background:linear-gradient(135deg,#8b7dff,#4f9bff);color:#fff}
+
+:focus-visible{outline:2px solid var(--star);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.hero h1,.hero .by,.hero .btn{animation:none}}

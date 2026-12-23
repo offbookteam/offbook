@@ -17,7 +17,6 @@
       <h1>Ideas for the <span>curious mind.</span></h1>
       <p class="blog-intro">Notes, guides and lessons from the world of learning.</p>
     </div>
-    <button class="blog-add" id="openPost" type="button"><span>＋</span> Add a topic</button>
   </section>
   <div class="blog-tools">
     <label class="blog-search"><span aria-hidden="true">⌕</span><input id="postSearch" type="search" placeholder="Search blog topics" aria-label="Search blog topics"></label>
@@ -26,22 +25,9 @@
   <section class="blog-grid" id="postGrid" aria-live="polite"></section>
   <p class="blog-empty" id="postEmpty" hidden>No topics match your search.</p>
 </main>
-<dialog class="blog-dialog" id="postDialog">
-  <form id="postForm">
-    <div class="dialog-head"><div><p class="blog-kicker">NEW ENTRY</p><h2>Add a blog topic</h2></div><button class="dialog-close" id="closePost" type="button" aria-label="Close">×</button></div>
-    <label>Topic title<input id="postTitle" required maxlength="80" placeholder="What do you want to write about?"></label>
-    <div class="dialog-row">
-      <label>Category<select id="postCategory"><option>Learning</option><option>Technology</option><option>Creative</option><option>Career</option><option>Community</option></select></label>
-      <label>Read time<input id="postTime" maxlength="12" value="5 min read" placeholder="5 min read"></label>
-    </div>
-    <label>Short description<textarea id="postExcerpt" required maxlength="220" rows="4" placeholder="A short introduction to the topic"></textarea></label>
-    <button class="blog-submit" type="submit">Publish topic</button>
-  </form>
-</dialog>
 <script src="js/data.js"></script>
 <script src="js/common.js" data-root=""></script>
 <script>
-const BLOG_KEY='offbook_blog_posts';
 const defaults=[
 {id:'focus',category:'Learning',title:'How to build a learning routine that lasts',excerpt:'Simple habits that turn curious afternoons into steady, meaningful progress.',time:'6 min read',date:'Dec 8, 2026',color:'lavender',icon:'✦'},
 {id:'web',category:'Technology',title:'The first 30 days of learning web development',excerpt:'A practical roadmap for HTML, CSS, JavaScript and the confidence to keep building.',time:'8 min read',date:'Dec 2, 2026',color:'blue',icon:'</>'},
@@ -50,7 +36,7 @@ const defaults=[
 {id:'career',category:'Career',title:'A beginner-friendly guide to building your portfolio',excerpt:'Show what you can do with thoughtful projects, concise stories and clear evidence.',time:'4 min read',date:'Nov 10, 2026',color:'pink',icon:'↗'},
 {id:'community',category:'Community',title:'Why learning together makes new skills feel possible',excerpt:'Study circles, shared projects and the quiet power of helping someone else learn.',time:'5 min read',date:'Nov 3, 2026',color:'yellow',icon:'◎'}
 ];
-let posts=[];try{posts=JSON.parse(localStorage.getItem(BLOG_KEY)||'null')||defaults}catch(e){posts=defaults}
+const posts=defaults;
 let active='All',query='';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
 const grid=document.getElementById('postGrid'),filters=document.getElementById('postFilters'),empty=document.getElementById('postEmpty');
@@ -63,14 +49,6 @@ empty.hidden=matches.length>0;
 }
 filters.onclick=e=>{const b=e.target.closest('[data-filter]');if(!b)return;active=b.dataset.filter;render()};
 document.getElementById('postSearch').oninput=e=>{query=e.target.value.trim();render()};
-const dialog=document.getElementById('postDialog');
-document.getElementById('openPost').onclick=()=>dialog.showModal();
-document.getElementById('closePost').onclick=()=>dialog.close();
-document.getElementById('postForm').onsubmit=e=>{
-e.preventDefault();const title=document.getElementById('postTitle').value.trim(),excerpt=document.getElementById('postExcerpt').value.trim();if(!title||!excerpt)return;
-posts.unshift({id:'post-'+Date.now(),category:document.getElementById('postCategory').value,title,excerpt,time:document.getElementById('postTime').value.trim()||'5 min read',date:'Just now',color:'lavender',icon:'✦'});
-localStorage.setItem(BLOG_KEY,JSON.stringify(posts));e.target.reset();dialog.close();active='All';render();
-};
 render();
 </script>
 </body>

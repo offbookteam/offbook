@@ -1,0 +1,81 @@
+/* Offbook black hole theme (always dark). The animated hole lives in js/blackhole.js. */
+:root,:root[data-theme="light"],:root[data-theme="dark"]{
+  --outer:#000;--win:#010102;--card:#0c0706;--page:#0c0706;--ink:#fff1e0;--mute:#b8a595;
+  --p:#ff8a3c;--p2:#e2590f;--soft:#150d0a;--line:rgba(255,179,92,.17);
+  --star:#ffd08a;--cold:#8fb4ff;color-scheme:dark}
+body{background:#000}
+#bh{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.window{background:#010102}
+.window::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 100% at 50% 40%,transparent 55%,rgba(0,0,0,.7))}
+.window::before{display:none}
+.bg{display:none}
+#app,#app.min,.blog-page,.panel{background:transparent;z-index:12}
+.desk{background:linear-gradient(135deg,#ffb35c 0%,#c2410c 40%,#2a0a02 100%);box-shadow:0 24px 80px rgba(255,100,20,.3)}
+
+/* type: wide display face for headings */
+.hero h1,.big,.hb h2,.blog-heading h1,.about h2,.panel h2,.login h2{font-family:Unbounded,Sora,sans-serif;font-weight:500;letter-spacing:-.01em}
+.big{font-size:clamp(22px,3.4vw,38px)}.hb h2{font-size:clamp(20px,3.2vw,36px)}
+.blog-heading h1{font-size:clamp(28px,4vw,52px)}.about h2,.panel h2{font-size:clamp(24px,4vw,44px)}.login h2{font-size:22px}
+
+/* header / menu */
+.logo{box-shadow:0 0 0 1px var(--line),0 0 24px rgba(255,120,40,.55)}
+.menu{background:rgba(3,2,2,.92);backdrop-filter:blur(12px)}
+.menu a:hover,.menu a:focus-visible{background:#ff8a3c;color:#1a0b00;box-shadow:0 0 20px rgba(255,120,40,.6)}
+
+/* home: the hole fills the top, the quote emerges beneath it */
+.hero{justify-content:flex-end;padding-bottom:clamp(64px,13vh,130px)}
+.hero h1{font-size:clamp(19px,2.9vw,42px);line-height:1.3;max-width:23em;text-shadow:0 2px 20px #000;animation:emerge 2.6s .4s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 span{color:var(--star);text-shadow:0 0 28px rgba(255,150,50,.55),0 2px 20px #000}
+.hero .by{color:var(--mute);animation:emerge 2s 1.6s both}
+.hero .btn{animation:emerge 2s 2s both}
+@keyframes emerge{from{opacity:0;filter:blur(14px);letter-spacing:.08em}}
+.btn{background:linear-gradient(135deg,#ffc07a,#ff8a3c);color:#1a0b00;box-shadow:0 10px 30px rgba(255,120,40,.4)}
+.btn:hover{background:#fff1e0;color:#1a0b00}
+footer,footer a{color:var(--mute)}
+
+/* instrument panels instead of soft pastel cards */
+.card,.pt,.sp,.side,.nt,.dc,.wb,.nx{border-radius:10px;--c:hsl(calc(12 + var(--h,265)*.14) 92% 58%)}
+.card,.pt,.sp,.side,.nt,.dc,.wb{background:rgba(12,7,5,.58);backdrop-filter:blur(10px);border:1px solid var(--line)}
+.card::before,.pt::before,.nx::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,var(--c),transparent)}
+.pt{position:relative}.nx{position:relative;overflow:hidden;background:rgba(12,7,5,.6);border-color:var(--c)}
+.card:hover,.pt:hover{border-color:var(--c);box-shadow:0 0 28px color-mix(in srgb,var(--c) 35%,transparent)}
+.card .tg{background:var(--c);color:#1a0b00;border-radius:4px}
+.rg{background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0)}.rg i{background:#050303}
+.hb{border-radius:10px;border:1px solid var(--line);background:
+  radial-gradient(circle at 90% 50%,#000 0 8%,#fff1d0 8.6%,#ffa347 13%,rgba(255,80,20,.4) 26%,transparent 50%),
+  linear-gradient(135deg,#030202,#160804);box-shadow:0 0 60px rgba(255,90,20,.18)}
+.hb::after{display:none}
+.st div{border-radius:6px;background:rgba(255,255,255,.07);border-color:var(--line)}
+.bar i{background:linear-gradient(90deg,#ff5a1f,#ffb35c,#fff1e0);box-shadow:0 0 14px rgba(255,140,50,.6)}
+.stp li,.lvb,.it,.bd{border-radius:8px}
+.wp{fill:rgba(255,138,60,.28);stroke:#ffb35c}.wv{fill:var(--star)}.wd{stroke:#050303}
+.wk .on i{background:linear-gradient(135deg,#ffd08a,#ff5a1f)}
+.bd.on{background:linear-gradient(160deg,rgba(255,179,92,.18),#0c0706);border-color:rgba(255,179,92,.55)}
+.vw{background:radial-gradient(90% 100% at 20% 0%,rgba(255,110,30,.28),#000)}
+.apn button:hover,.apn a:hover,.seg button:hover,.seg .on,.bk:hover,.pn button:hover:not(:disabled),.gc button:hover:not(:disabled){color:#1a0b00;background:#ffb35c;border-color:#ffb35c}
+.mc{color:#ffb35c;border-color:#ffb35c}.mc:hover{color:#1a0b00;background:#ffb35c}
+.it i{color:#1a0b00;background:#ffb35c}.it.dn i{color:#fff}
+.toast{background:#ffd08a;color:#1a0b00}
+
+/* login book: lensed cover */
+.half,.leaf>div{background:#f4ece2}
+.lines{background:repeating-linear-gradient(transparent 0 25px,#d6c6b4 25px 26px)}
+.leaf .f{background:linear-gradient(90deg,#d9c9b6,#f4ece2 18%)}.leaf .b{background:linear-gradient(270deg,#d9c9b6,#f4ece2 18%)}
+.cover{background:linear-gradient(90deg,rgba(0,0,0,.5) 0 14px,rgba(255,255,255,.12) 14px 16px,rgba(0,0,0,.25) 16px 26px,transparent 38px),radial-gradient(circle at 62% 30%,#000 0 14%,#ffe8c0 14.6%,rgba(255,150,60,.85) 18%,rgba(255,80,20,.3) 30%,transparent 50%),linear-gradient(160deg,#1a0a05,#050203)}
+.cover::after{border-color:rgba(255,190,110,.6)}
+.login h2{background:linear-gradient(90deg,#fff,#ffc98a);-webkit-background-clip:text;background-clip:text}
+.login .btn{background:linear-gradient(90deg,#ffc07a,#ff8a3c);color:#1a0b00}.login .btn:hover{background:#fff}
+.login input:focus{border-color:#ffb066;box-shadow:0 0 0 3px rgba(255,140,50,.35)}
+
+/* blog: every post is its own tiny lensed star */
+.blog-kicker{color:var(--star)}
+.blog-card{border-radius:10px;background:rgba(12,7,5,.6);backdrop-filter:blur(10px)}
+.blog-card:hover{box-shadow:0 0 34px rgba(255,110,30,.3)}
+.blog-art{color:#fff;background:radial-gradient(circle at 74% 46%,#000 0 13%,var(--rc,#ff7a2a) 14% 16%,color-mix(in srgb,var(--rc,#ff7a2a) 32%,transparent) 17% 30%,transparent 58%),#040203}
+.lavender{--rc:#ff7a2a}.blue{--rc:#8fb4ff}.peach{--rc:#ffb35c}.green{--rc:#ff5a3a}.pink{--rc:#ff7aa0}.yellow{--rc:#ffe0a0}
+.lavender .blog-art,.blue .blog-art,.peach .blog-art,.green .blog-art,.pink .blog-art,.yellow .blog-art{background:radial-gradient(circle at 74% 46%,#000 0 13%,var(--rc) 14% 16%,color-mix(in srgb,var(--rc) 32%,transparent) 17% 30%,transparent 58%),#040203}
+.blog-add{background:linear-gradient(135deg,#ffc07a,#ff8a3c);color:#1a0b00}
+.blog-submit{color:#1a0b00;background:#ffb35c}
+
+:focus-visible{outline:2px solid var(--cold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.hero h1,.hero .by,.hero .btn{animation:none}}

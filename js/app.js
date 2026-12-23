@@ -1,5 +1,5 @@
 /* Offbook logged-in pages: skills picker, dashboard and the per-skill pages. */
-const user=Auth.user(),app=$('app'),dn=()=>user[0].toUpperCase()+user.slice(1);
+const user=Auth.user(),app=$('app'),dn=()=>(Store.get('ob_name')||user).split(' ')[0].replace(/^./,c=>c.toUpperCase());
 if(!user){location.replace(R+'login.html?next='+encodeURIComponent((R?'skill/':'')+location.pathname.split('/').pop()+location.search))}
 else{
 const kind=b.dataset.page;

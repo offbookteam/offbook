@@ -34,7 +34,7 @@ const pg=i=>{const[a,b,c,d]=PG[i%PG.length];return `<div class="pg"><h4><span>${
 const book=$('book');
 document.querySelector('.half.l').innerHTML=pg(0);
 $('leaves').innerHTML=Array.from({length:7},(_,i)=>`<div class="leaf" style="--i:${i}"><div class="f">${pg(2*i+1)}</div><div class="b">${pg(2*i+2)}</div></div>`).join('');
-document.querySelectorAll('.login :is(h2,p,label,input,.btn,.msg,.back)').forEach((e,i)=>e.style.setProperty('--k',i));
+document.querySelectorAll('.login :is(h2,p,label,input,select,.btn,.msg,.back)').forEach((e,i)=>e.style.setProperty('--k',i));
 
 // Animation: open book -> close it -> slide the login form onto the cover.
 (async()=>{b.classList.add('stage');await wait(450);
@@ -44,12 +44,14 @@ document.querySelectorAll('.login :is(h2,p,label,input,.btn,.msg,.back)').forEac
 
 // Login
 const set=(x,c)=>{const m=$('msg');m.textContent=x;m.className='msg '+c};
-$('form').addEventListener('submit',e=>{e.preventDefault();
-  const v=$('em').value.trim(),p=$('pw').value;
+$('form').addEventListener('submit',async e=>{e.preventDefault();
+  const v=$('em').value.trim().toLowerCase(),p=$('pw').value,role=$('role').value;
   if(!v||!p)return set('Please enter your username and password.','err');
-  if(USERS[v.toLowerCase()]!==p)return set('Wrong username or password.','err');
-  Auth.login(v.toLowerCase());
-  set('Success! Opening your skills…','ok');
+  let r,d;try{r=await API('POST','login',{username:v,password:p,role});d=await r.json()}catch(x){return set('Cannot reach the server. Start it with: python server.py','err')}
+  if(!r.ok)return set(d.error||'Wrong username or password.','err');
+  Auth.login(d.username,d.role,d.fullName);
+  if(d.role==='student'){const o=d.data||{};o.H=o.H||[];o.P=o.P||{};o.G=o.G||d.band;o.X=o.X||{};Store.set('ob_data',JSON.stringify(o))}else Store.del('ob_data');
+  set(role==='teacher'?'Success! Opening your dashboard…':'Success! Opening your skills…','ok');
   const n=new URLSearchParams(location.search).get('next')||'';
-  const dest=/^(skill\/)?[a-z0-9-]+\.html(\?skill=[a-z0-9-]+)?$/.test(n)?n:'skills.html';
+  const dest=/^(skill\/)?[a-z0-9-]+\.html(\?skill=[a-z0-9-]+)?$/.test(n)?n:(role==='teacher'?'dashboard.html':'skills.html');
   setTimeout(()=>{location.href=dest},700)});

@@ -1,19 +1,23 @@
 # Offbook
-Open `index.html` in a browser (no server needed).
 
-Login: **dru** / **1234567890**
+Run (Python 3.7+, no packages needed):
 
-- `index.html` home · `login.html` book + login · `skills.html` skill picker · `dashboard.html` dashboard · `about.html`
-- `skill/*.html` one page per skill (unique background + colours, generated from `js/data.js`)
-- `css/` style.css (base + book/login), app.css (skills/dashboard/skill pages)
-- `js/` data.js (users, skills, progress) · common.js (shared frame) · book.js (login page) · app.js (logged-in pages)
+    python server.py            # http://127.0.0.1:8000
 
-**Tutorials / activities:** `tutorials.html?skill=<slug>` (video player + lecture list) and `activities.html?skill=<slug>` (embedded activity + list) are shared pages. Add content in `js/data.js` (`LECTURES` / `ACTIVITIES`); while empty they show "No tutorials available" / "No activities embedded".
+Opening the HTML files directly no longer works: login, progress and teacher stats go through the backend.
 
-**Features (all stored in the browser via `localStorage`, key `ob_data`):**
-- Skills picker: search box + All / In progress / Not started / Completed filter.
-- Skill page: tick each grade level as done (a checklist) and a *Reset progress* button (asks to confirm, keeps your notes).
-- Tutorials / activities: *Mark as complete*, Previous / Next, reopens the last lecture you were on, and a notes box per skill. Progress % of a skill = completed items ÷ (grade levels + lectures + activities).
-- Dashboard: daily streak (Mon–Sun strip), weekly goal (adjustable, counts items completed this week), recent activity feed, badges (a toast pops up when one unlocks), and the skill web chart.
-- Until you complete something yourself, the starter progress numbers in `js/data.js` are shown as placeholders.
+**First run** creates `data/offbook.db` (SQLite), teacher **dru** (password `1234567890` — change it now: `python server.py passwd dru`) and 12 demo students; their random passwords are in `data/initial_credentials.txt`.
 
+## Backend (`server.py`)
+- Serves the site + JSON API. Only whitelisted file types are served; `data/` and `*.py` are never exposed.
+- **Passwords** are never stored or shipped to the browser: scrypt hash with a per-user salt. Sessions are random tokens in an HttpOnly, SameSite=Strict cookie (only a SHA-256 of the token is stored), 12 h lifetime. Login is rate-limited (5 failures / 5 min per user+IP). State-changing requests need an `X-Requested-With` header and a same-origin check. Set `OFFBOOK_SECURE=1` and serve over HTTPS in production (also use `OFFBOOK_HOST=0.0.0.0` to listen publicly, ideally behind a reverse proxy).
+- **SQLite** (`data/offbook.db`): users, progress, user_data (full app state), sessions.
+- **XML** (`data/students.xml`) is rebuilt from the database whenever student data changes. Per student: `fullName`, `grade`, `school`, `portalUsername`, `skillsLearned` (skills with progress > 0) and `<skill id= name= progress=>` per skill. Teachers read it via `GET /api/students.xml` (teacher login required); the dashboard builds all its stats from it.
+- Users: teachers can add students on the dashboard, or `python server.py adduser | passwd <user> | deluser <user> | list`.
+
+## Front end
+`index.html` home (menu pinned open) · `login.html` · `skills.html` · `dashboard.html` · `skill/*.html` · `css/` · `js/` (data.js API + storage, common.js shell/theme picker, book.js login, app.js student pages, teacher.js teacher dashboard, theme-*.js/css skins).
+
+Themes: Light, Dark, Space, Black hole — pick from the button at the top right.
+
+Tutorials / activities: add content in `js/data.js` (`LECTURES` / `ACTIVITIES`).

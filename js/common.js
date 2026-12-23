@@ -30,8 +30,22 @@ $('logo').onclick=()=>setMenu(!b.classList.contains('menu-open'));
 $('close').onclick=$('scrim').onclick=()=>setMenu(false);
 addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 const root=document.documentElement,mq=matchMedia('(prefers-color-scheme:dark)');
-const setTheme=d=>{root.dataset.theme=d?'dark':'light';$('theme').textContent=d?'☀':'☾'};
+const setTheme=d=>{root.dataset.theme=d?'dark':'light'};
+const skin=Store.get('ob_skin')||'default',tb=$('theme');
 const saved=Store.get('ob_theme');setTheme(saved?saved==='dark':mq.matches);
-$('theme').onclick=()=>{const d=root.dataset.theme!=='dark';setTheme(d);Store.set('ob_theme',d?'dark':'light')};
+const SV=p=>`<svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const TI={light:SV('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),dark:SV('<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>'),space:SV('<circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="10.5" ry="3.6" transform="rotate(-22 12 12)"/>'),'black-hole':SV('<circle cx="12" cy="12" r="3.2" fill="currentColor"/><ellipse cx="12" cy="12" rx="10.5" ry="4.2"/>')};
+const ICON={default:()=>root.dataset.theme==='dark'?TI.light:TI.dark,space:()=>TI.space,'black-hole':()=>TI['black-hole']};
+if(skin!=='default'){const FN={space:'Sora:wght@400;500;600;700&family=Syne:wght@500;600','black-hole':'Sora:wght@400;500;600;700&family=Unbounded:wght@400;500'};const f=document.createElement('link');f.rel='stylesheet';f.href='https://fonts.googleapis.com/css2?family='+FN[skin]+'&display=swap';document.head.appendChild(f);const l=document.createElement('link');l.rel='stylesheet';l.href=R+'css/theme-'+skin+'.css';document.head.appendChild(l);const j=document.createElement('script');j.src=R+'js/theme-'+skin+'.js';document.body.appendChild(j)}
+const upd=()=>{tb.innerHTML=(ICON[skin]||ICON.default)()};upd();
+tb.setAttribute('aria-label','Choose theme');tb.setAttribute('aria-haspopup','true');
+const pk=document.createElement('div');pk.className='tpick';pk.hidden=true;pk.innerHTML=`<button data-s="default" data-m="light">${TI.light} Light</button><button data-s="default" data-m="dark">${TI.dark} Dark</button><button data-s="space">${TI.space} Space</button><button data-s="black-hole">${TI['black-hole']} Black hole</button>`;
+tb.parentNode.appendChild(pk);
+tb.onclick=e=>{e.stopPropagation();pk.hidden=!pk.hidden};
+addEventListener('click',()=>{pk.hidden=true});
+pk.onclick=e=>{const o=e.target.closest('button');if(!o)return;const s=o.dataset.s,m=o.dataset.m;Store.set('ob_skin',s);if(m)Store.set('ob_theme',m);if(s==='default'&&skin==='default'){setTheme(m==='dark');upd();pk.hidden=true}else location.reload()};
+const QT={space:['“You cannot teach someone directly; <span>you can only help them find truth within themselves.</span>”','— Galileo Galilei'],'black-hole':['“The greatest joy comes from <span>the process of learning rather than merely holding knowledge.</span>”','— Carl Friedrich Gauss']};
+const hq=document.querySelector('main.hero h1'),hb=document.querySelector('main.hero .by');
+if(hq&&hb){b.classList.add('pin');if(QT[skin]){hq.innerHTML=QT[skin][0];hb.textContent=QT[skin][1]}}
 const go=$('go');if(go&&user){go.href=R+'skills.html';go.textContent='Continue'}
 })();
