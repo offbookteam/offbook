@@ -1,33 +1,219 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel><title>Offbook Blog</title><link>https://offbook.co.in/blog/</link><description>Real-world skills for students</description>
-<item><title>Life skills every teen needs</title><link>https://offbook.co.in/blog/life-skills-every-teen-needs.html</link><description>A simple checklist of everyday skills, from time to decisions, that no exam tests but life always does.</description></item>
-<item><title>What is AI, really?</title><link>https://offbook.co.in/blog/what-is-ai-really.html</link><description>How AI learns, where you already use it every day, and what it can and can’t do. No jargon.</description></item>
-<item><title>The 60-second pitch: introduce yourself with confidence</title><link>https://offbook.co.in/blog/the-60-second-pitch-introduce-yourself.html</link><description>How to answer &#x27;Tell me about yourself&#x27; at a school club, hackathon, or interview without rambling or freezing.</description></item>
-<item><title>Think like a detective: how to spot fake news in under 2 minutes</title><link>https://offbook.co.in/blog/think-like-a-detective-spot-fake-news.html</link><description>Before you forward that shocking WhatsApp message or viral reel, run it through the 3-step Lateral Reading check.</description></item>
-<item><title>Python or Scratch? Which language should a beginner pick?</title><link>https://offbook.co.in/blog/python-or-scratch-which-to-pick.html</link><description>Stop debating for three weeks before writing your first line of code. Here is the 30-second guide to picking your starting tool.</description></item>
-<item><title>Study smart: a simple weekly planner for busy students</title><link>https://offbook.co.in/blog/study-smart-weekly-planner.html</link><description>Stop writing impossible 14-hour timetables. Use the Big 3 + Buffer method to finish work and still have a life.</description></item>
-<item><title>Marketing on a ₹0 budget: 5 ideas for young entrepreneurs</title><link>https://offbook.co.in/blog/marketing-on-a-zero-rupee-budget.html</link><description>You don’t need paid ads to get your first 20 customers. Use story, samples, and word-of-mouth.</description></item>
-<item><title>AI and homework: where help ends and cheating begins</title><link>https://offbook.co.in/blog/ai-and-homework-where-help-ends.html</link><description>Copy-pasting an AI essay hurts you more than your teacher. Here is the simple Litmus Test for ethical AI use.</description></item>
-<item><title>How to make a tough decision: a 4-step method for teens</title><link>https://offbook.co.in/blog/how-to-make-a-tough-decision.html</link><description>Choosing subjects, joining a club, or picking friends—use the 10-10-10 filter to cut through overthinking.</description></item>
-<item><title>6 years of school, 0 lessons on money: why that needs to change</title><link>https://offbook.co.in/blog/6-years-of-school-0-lessons-on-money.html</link><description>Why money is the skill school forgot, and three small habits any student can start this week.</description></item>
-<item><title>Talking to your child about money: where to start</title><link>https://offbook.co.in/blog/talking-to-your-child-about-money.html</link><description>You don’t need a finance lecture—just small weekly moments at the grocery store, dinner table, or online checkout.</description></item>
-<item><title>How to write an email to a teacher (or a future boss)</title><link>https://offbook.co.in/blog/how-to-write-an-email-to-a-teacher.html</link><description>Never send a blank email with &#x27;pls check&#x27; in the subject line again. A 4-line template that gets fast replies.</description></item>
-<item><title>7 password habits that keep you safe online</title><link>https://offbook.co.in/blog/7-password-habits-safe-online.html</link><description>Using &#x27;YourName@123&#x27; everywhere is an open invitation. Switch to passphrases and 2FA in five minutes.</description></item>
-<item><title>Build your first AI project in a weekend, no coding needed</title><link>https://offbook.co.in/blog/build-your-first-ai-project-weekend.html</link><description>Turn a boring weekend into a working study-flashcard generator or hobby recommender using simple no-code tools.</description></item>
-<item><title>Money 101 for teens: the 5 words you need to know</title><link>https://offbook.co.in/blog/money-101-for-teens-5-words.html</link><description>Compound interest, inflation, budget, asset, and opportunity cost—explained without textbook jargon.</description></item>
-<item><title>How pricing works: setting a price people will pay</title><link>https://offbook.co.in/blog/how-pricing-works-setting-a-price.html</link><description>Why charging too little can hurt your mini-business just as much as charging too much—and the 3-number formula to price fairly.</description></item>
-<item><title>5 skills your child will need that no textbook teaches</title><link>https://offbook.co.in/blog/5-skills-no-textbook-teaches.html</link><description>Grades open the first door, but real-world fluency decides what happens next. Here are five skills to nurture at home.</description></item>
-<item><title>The 5 Whys: a simple trick to solve any problem</title><link>https://offbook.co.in/blog/the-5-whys-solve-any-problem.html</link><description>Stop fixing surface symptoms. Ask &#x27;Why?&#x27; five times in a row to uncover the real root cause of any challenge.</description></item>
-<item><title>How to make your first budget in 10 minutes</title><link>https://offbook.co.in/blog/how-to-make-your-first-budget-in-10-minutes.html</link><description>A simple three-bucket system any Class 6–12 student can set up on paper or in a spreadsheet.</description></item>
-<item><title>Active listening: the skill that makes people trust you</title><link>https://offbook.co.in/blog/active-listening-skill-that-builds-trust.html</link><description>Most people don’t listen—they just wait for their turn to talk. Three tiny habits that make you the best listener in the room.</description></item>
-<item><title>Scrolling vs. skilling: turning screen time into growth time</title><link>https://offbook.co.in/blog/scrolling-vs-skilling-screen-time.html</link><description>Not all screen time is equal. A simple 20-minute swap that turns passive scrolling into active building.</description></item>
-<item><title>AI and your child: what parents really need to know</title><link>https://offbook.co.in/blog/ai-and-your-child-for-parents.html</link><description>Should you ban AI at home or encourage it? Here is a balanced, practical guide for parents of Class 6–12 students.</description></item>
-<item><title>Needs vs. wants: a simple game to play with your family</title><link>https://offbook.co.in/blog/needs-vs-wants-simple-game.html</link><description>Turn a boring money lecture into a 10-minute dinner-table game that sharpens spending instincts.</description></item>
-<item><title>What makes a great leader? It isn’t being the loudest</title><link>https://offbook.co.in/blog/what-makes-a-great-leader.html</link><description>True leadership in school projects and life is about clarity, listening, and making everyone on the team better.</description></item>
-<item><title>Can a Class 8 student start a business? Yes, here’s how.</title><link>https://offbook.co.in/blog/can-a-class-8-student-start-a-business.html</link><description>You don’t need funding or a pitch deck—just one small problem, five customers, and a weekend.</description></item>
-<item><title>Your first side hustle: 7 ideas for students in Class 9–12</title><link>https://offbook.co.in/blog/your-first-side-hustle-7-ideas.html</link><description>Practical, safe ways students can earn their first ₹1,000 by solving real problems in their neighbourhood or online.</description></item>
-<item><title>Prompt it right: how students can use AI without losing their thinking</title><link>https://offbook.co.in/blog/prompt-it-right-ai-for-students.html</link><description>Use the Role + Task + Format rule to turn AI into a personal tutor instead of a homework shortcut.</description></item>
-<item><title>How to speak with confidence (even when your hands are shaking)</title><link>https://offbook.co.in/blog/how-to-speak-with-confidence.html</link><description>Three practical tricks to structure your thoughts in 10 seconds before you speak up in class or on stage.</description></item>
-<item><title>How to build a learning routine that actually lasts</title><link>https://offbook.co.in/blog/build-a-learning-routine-that-lasts.html</link><description>Why big 3-hour study plans fail by Wednesday, and how a 15-minute daily anchor builds unstoppable momentum.</description></item>
-<item><title>The first 30 days of learning web development</title><link>https://offbook.co.in/blog/first-30-days-of-web-development.html</link><description>Skip the 40-hour tutorial trap. Build three tiny real pages in your first month and learn by shipping.</description></item>
-</channel></rss>
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+  <channel>
+    <title>Offbook Blog — Learn What Schools Forgot to Teach</title>
+    <link>https://blog.offbook.co.in</link>
+    <description>Practical guides on money, AI, communication, business, and life skills for students, parents, and schools.</description>
+    <language>en-in</language>
+    <item>
+      <title><![CDATA[Life skills every teen needs]]></title>
+      <link>https://blog.offbook.co.in/blog/life-skills-every-teen-needs</link>
+      <guid>https://blog.offbook.co.in/blog/life-skills-every-teen-needs</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[A simple checklist of everyday skills, from time to decisions, that no exam tests but life always does.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[What is AI, really?]]></title>
+      <link>https://blog.offbook.co.in/blog/what-is-ai-really</link>
+      <guid>https://blog.offbook.co.in/blog/what-is-ai-really</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[How AI learns, where you already use it every day, and what it can and can’t do. No jargon.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[The 60-second pitch: introduce yourself with confidence]]></title>
+      <link>https://blog.offbook.co.in/blog/the-60-second-pitch-introduce-yourself</link>
+      <guid>https://blog.offbook.co.in/blog/the-60-second-pitch-introduce-yourself</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[How to answer 'Tell me about yourself' at a school club, hackathon, or interview without rambling or freezing.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[Think like a detective: how to spot fake news in under 2 minutes]]></title>
+      <link>https://blog.offbook.co.in/blog/think-like-a-detective-spot-fake-news</link>
+      <guid>https://blog.offbook.co.in/blog/think-like-a-detective-spot-fake-news</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Before you forward that shocking WhatsApp message or viral reel, run it through the 3-step Lateral Reading check.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[Python or Scratch? Which language should a beginner pick?]]></title>
+      <link>https://blog.offbook.co.in/blog/python-or-scratch-which-to-pick</link>
+      <guid>https://blog.offbook.co.in/blog/python-or-scratch-which-to-pick</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Stop debating for three weeks before writing your first line of code. Here is the 30-second guide to picking your starting tool.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[Study smart: a simple weekly planner for busy students]]></title>
+      <link>https://blog.offbook.co.in/blog/study-smart-weekly-planner</link>
+      <guid>https://blog.offbook.co.in/blog/study-smart-weekly-planner</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Stop writing impossible 14-hour timetables. Use the Big 3 + Buffer method to finish work and still have a life.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[Marketing on a ₹0 budget: 5 ideas for young entrepreneurs]]></title>
+      <link>https://blog.offbook.co.in/blog/marketing-on-a-zero-rupee-budget</link>
+      <guid>https://blog.offbook.co.in/blog/marketing-on-a-zero-rupee-budget</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[You don’t need paid ads to get your first 20 customers. Use story, samples, and word-of-mouth.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[AI and homework: where help ends and cheating begins]]></title>
+      <link>https://blog.offbook.co.in/blog/ai-and-homework-where-help-ends</link>
+      <guid>https://blog.offbook.co.in/blog/ai-and-homework-where-help-ends</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Copy-pasting an AI essay hurts you more than your teacher. Here is the simple Litmus Test for ethical AI use.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[How to make a tough decision: a 4-step method for teens]]></title>
+      <link>https://blog.offbook.co.in/blog/how-to-make-a-tough-decision</link>
+      <guid>https://blog.offbook.co.in/blog/how-to-make-a-tough-decision</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Choosing subjects, joining a club, or picking friends—use the 10-10-10 filter to cut through overthinking.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[6 years of school, 0 lessons on money: why that needs to change]]></title>
+      <link>https://blog.offbook.co.in/blog/6-years-of-school-0-lessons-on-money</link>
+      <guid>https://blog.offbook.co.in/blog/6-years-of-school-0-lessons-on-money</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Why money is the skill school forgot, and three small habits any student can start this week.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[Talking to your child about money: where to start]]></title>
+      <link>https://blog.offbook.co.in/blog/talking-to-your-child-about-money</link>
+      <guid>https://blog.offbook.co.in/blog/talking-to-your-child-about-money</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[You don’t need a finance lecture—just small weekly moments at the grocery store, dinner table, or online checkout.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[How to write an email to a teacher (or a future boss)]]></title>
+      <link>https://blog.offbook.co.in/blog/how-to-write-an-email-to-a-teacher</link>
+      <guid>https://blog.offbook.co.in/blog/how-to-write-an-email-to-a-teacher</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Never send a blank email with 'pls check' in the subject line again. A 4-line template that gets fast replies.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[7 password habits that keep you safe online]]></title>
+      <link>https://blog.offbook.co.in/blog/7-password-habits-safe-online</link>
+      <guid>https://blog.offbook.co.in/blog/7-password-habits-safe-online</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Using 'YourName@123' everywhere is an open invitation. Switch to passphrases and 2FA in five minutes.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[Build your first AI project in a weekend, no coding needed]]></title>
+      <link>https://blog.offbook.co.in/blog/build-your-first-ai-project-weekend</link>
+      <guid>https://blog.offbook.co.in/blog/build-your-first-ai-project-weekend</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Turn a boring weekend into a working study-flashcard generator or hobby recommender using simple no-code tools.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[Money 101 for teens: the 5 words you need to know]]></title>
+      <link>https://blog.offbook.co.in/blog/money-101-for-teens-5-words</link>
+      <guid>https://blog.offbook.co.in/blog/money-101-for-teens-5-words</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Compound interest, inflation, budget, asset, and opportunity cost—explained without textbook jargon.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[How pricing works: setting a price people will pay]]></title>
+      <link>https://blog.offbook.co.in/blog/how-pricing-works-setting-a-price</link>
+      <guid>https://blog.offbook.co.in/blog/how-pricing-works-setting-a-price</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Why charging too little can hurt your mini-business just as much as charging too much—and the 3-number formula to price fairly.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[5 skills your child will need that no textbook teaches]]></title>
+      <link>https://blog.offbook.co.in/blog/5-skills-no-textbook-teaches</link>
+      <guid>https://blog.offbook.co.in/blog/5-skills-no-textbook-teaches</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Grades open the first door, but real-world fluency decides what happens next. Here are five skills to nurture at home.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[The 5 Whys: a simple trick to solve any problem]]></title>
+      <link>https://blog.offbook.co.in/blog/the-5-whys-solve-any-problem</link>
+      <guid>https://blog.offbook.co.in/blog/the-5-whys-solve-any-problem</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Stop fixing surface symptoms. Ask 'Why?' five times in a row to uncover the real root cause of any challenge.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[How to make your first budget in 10 minutes]]></title>
+      <link>https://blog.offbook.co.in/blog/how-to-make-your-first-budget-in-10-minutes</link>
+      <guid>https://blog.offbook.co.in/blog/how-to-make-your-first-budget-in-10-minutes</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[A simple three-bucket system any Class 6–12 student can set up on paper or in a spreadsheet.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[Active listening: the skill that makes people trust you]]></title>
+      <link>https://blog.offbook.co.in/blog/active-listening-skill-that-builds-trust</link>
+      <guid>https://blog.offbook.co.in/blog/active-listening-skill-that-builds-trust</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Most people don’t listen—they just wait for their turn to talk. Three tiny habits that make you the best listener in the room.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[Scrolling vs. skilling: turning screen time into growth time]]></title>
+      <link>https://blog.offbook.co.in/blog/scrolling-vs-skilling-screen-time</link>
+      <guid>https://blog.offbook.co.in/blog/scrolling-vs-skilling-screen-time</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Not all screen time is equal. A simple 20-minute swap that turns passive scrolling into active building.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[AI and your child: what parents really need to know]]></title>
+      <link>https://blog.offbook.co.in/blog/ai-and-your-child-for-parents</link>
+      <guid>https://blog.offbook.co.in/blog/ai-and-your-child-for-parents</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Should you ban AI at home or encourage it? Here is a balanced, practical guide for parents of Class 6–12 students.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[Needs vs. wants: a simple game to play with your family]]></title>
+      <link>https://blog.offbook.co.in/blog/needs-vs-wants-simple-game</link>
+      <guid>https://blog.offbook.co.in/blog/needs-vs-wants-simple-game</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Turn a boring money lecture into a 10-minute dinner-table game that sharpens spending instincts.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[What makes a great leader? It isn’t being the loudest]]></title>
+      <link>https://blog.offbook.co.in/blog/what-makes-a-great-leader</link>
+      <guid>https://blog.offbook.co.in/blog/what-makes-a-great-leader</guid>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[True leadership in school projects and life is about clarity, listening, and making everyone on the team better.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[Can a Class 8 student start a business? Yes, here’s how.]]></title>
+      <link>https://blog.offbook.co.in/blog/can-a-class-8-student-start-a-business</link>
+      <guid>https://blog.offbook.co.in/blog/can-a-class-8-student-start-a-business</guid>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[You don’t need funding or a pitch deck—just one small problem, five customers, and a weekend.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[Your first side hustle: 7 ideas for students in Class 9–12]]></title>
+      <link>https://blog.offbook.co.in/blog/your-first-side-hustle-7-ideas</link>
+      <guid>https://blog.offbook.co.in/blog/your-first-side-hustle-7-ideas</guid>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Practical, safe ways students can earn their first ₹1,000 by solving real problems in their neighbourhood or online.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[Prompt it right: how students can use AI without losing their thinking]]></title>
+      <link>https://blog.offbook.co.in/blog/prompt-it-right-ai-for-students</link>
+      <guid>https://blog.offbook.co.in/blog/prompt-it-right-ai-for-students</guid>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Use the Role + Task + Format rule to turn AI into a personal tutor instead of a homework shortcut.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[How to speak with confidence (even when your hands are shaking)]]></title>
+      <link>https://blog.offbook.co.in/blog/how-to-speak-with-confidence</link>
+      <guid>https://blog.offbook.co.in/blog/how-to-speak-with-confidence</guid>
+      <pubDate>Sun, 15 Nov 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Three practical tricks to structure your thoughts in 10 seconds before you speak up in class or on stage.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[How to build a learning routine that actually lasts]]></title>
+      <link>https://blog.offbook.co.in/blog/build-a-learning-routine-that-lasts</link>
+      <guid>https://blog.offbook.co.in/blog/build-a-learning-routine-that-lasts</guid>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Why big 3-hour study plans fail by Wednesday, and how a 15-minute daily anchor builds unstoppable momentum.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[The first 30 days of learning web development]]></title>
+      <link>https://blog.offbook.co.in/blog/first-30-days-of-web-development</link>
+      <guid>https://blog.offbook.co.in/blog/first-30-days-of-web-development</guid>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Skip the 40-hour tutorial trap. Build three tiny real pages in your first month and learn by shipping.]]></description>
+    </item>
+  </channel>
+</rss>
