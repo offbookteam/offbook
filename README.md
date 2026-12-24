@@ -16,7 +16,7 @@ Opening the HTML files directly no longer works: login, progress and teacher sta
 - Users: teachers can add students on the dashboard, or `python server.py adduser | passwd <user> | deluser <user> | list`.
 
 ## Front end
-`index.html` home (menu pinned open) · `login.html` · `skills.html` · `dashboard.html` · `skill/*.html` · `css/` · `js/` (data.js API + storage, common.js shell/theme picker, book.js login, app.js student pages, teacher.js teacher dashboard, theme-*.js/css skins).
+`index.html` home (menu pinned open) · `about.html` · `newsletter.html` · `blog/` (index + one .html per article) · `login.html` · `skills.html` · `dashboard.html` · `skill/*.html` · `css/` · `js/` (data.js API + storage, common.js shell/theme picker, book.js login, app.js student pages, teacher.js teacher dashboard, theme-*.js/css skins).
 
 Themes: Light, Dark, Space, Black hole — pick from the button at the top right.
 
