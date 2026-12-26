@@ -34,7 +34,7 @@ const pg=i=>{const[a,b,c,d]=PG[i%PG.length];return `<div class="pg"><h4><span>${
 const book=$('book');
 document.querySelector('.half.l').innerHTML=pg(0);
 $('leaves').innerHTML=Array.from({length:7},(_,i)=>`<div class="leaf" style="--i:${i}"><div class="f">${pg(2*i+1)}</div><div class="b">${pg(2*i+2)}</div></div>`).join('');
-document.querySelectorAll('.login :is(h2,p,label,input,select,.btn,.msg,.back)').forEach((e,i)=>e.style.setProperty('--k',i));
+document.querySelectorAll('.login :is(h2,p,label,input,select,.btn,.g-or,.g-wrap,.msg,.back)').forEach((e,i)=>e.style.setProperty('--k',i));
 
 // Animation: open book -> close it -> slide the login form onto the cover.
 (async()=>{b.classList.add('stage');await wait(450);
@@ -55,3 +55,46 @@ $('form').addEventListener('submit',async e=>{e.preventDefault();
   const n=new URLSearchParams(location.search).get('next')||'';
   const dest=/^(skill\/)?[a-z0-9-]+\.html(\?skill=[a-z0-9-]+)?$/.test(n)?n:(role==='teacher'?'dashboard.html':'skills.html');
   setTimeout(()=>{location.href=dest},700)});
+
+// Optional Google Sign-In
+const finishLogin=(d,role)=>{
+  Auth.login(d.username,d.role,d.fullName);
+  if(d.role==='student'){const o=d.data||{};o.H=o.H||[];o.P=o.P||{};o.G=o.G||d.band||'6-8';o.X=o.X||{};Store.set('ob_data',JSON.stringify(o))}else Store.del('ob_data');
+  set(role==='teacher'?'Success! Opening your dashboard…':'Success! Opening your skills…','ok');
+  const n=new URLSearchParams(location.search).get('next')||'';
+  const dest=/^(skill\/)?[a-z0-9-]+\.html(\?skill=[a-z0-9-]+)?$/.test(n)?n:(role==='teacher'?'dashboard.html':'skills.html');
+  setTimeout(()=>{location.href=dest},700)};
+
+const parseJwt=tok=>{try{const b=tok.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(atob(b).split('').map(c=>'%'+('00'+c.charCodeAt(0).toString(16)).slice(-2)).join('')))}catch{return null}};
+
+const onGoogleSignIn=async resp=>{
+  const role=$('role').value;
+  set('Signing in with Google…','ok');
+  let r,d;
+  try{
+    r=await API('POST','auth/google',{credential:resp.credential,role});
+    d=await r.json();
+    if(!r.ok)return set(d.error||'Google sign-in failed.','err');
+    return finishLogin(d,role);
+  }catch{
+    // Graceful static fallback when hosted without server.py
+    const p=parseJwt(resp.credential);
+    if(!p||!p.email)return set('Could not verify Google account.','err');
+    if(role==='teacher')return set('Teacher login requires the backend server.','err');
+    return finishLogin({username:p.email.split('@')[0],role:'student',fullName:p.name||p.email,band:'6-8',data:null},'student');
+  }
+};
+
+(async()=>{
+  let clientId=(document.querySelector('meta[name="offbook-google-client-id"]')?.content||'').trim();
+  if(!clientId){try{const r=await API('GET','config');if(r.ok){const c=await r.json();clientId=(c.googleClientId||'').trim()}}catch{}}
+  if(!clientId)return;
+  const mount=()=>{
+    if(!window.google?.accounts?.id)return setTimeout(mount,150);
+    $('g-or').hidden=false;$('g-wrap').hidden=false;
+    google.accounts.id.initialize({client_id:clientId,callback:onGoogleSignIn,auto_select:true});
+    google.accounts.id.renderButton($('g-btn'),{theme:'outline',size:'medium',shape:'pill',width:246,text:'continue_with'});
+    google.accounts.id.prompt();
+  };
+  mount();
+})();

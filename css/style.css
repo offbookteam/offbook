@@ -75,8 +75,8 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--p)}#c
 .pg svg{width:100%;height:auto}.pg small{color:#555;font-size:11px;margin-top:auto}
 .login{width:320px;height:420px;max-height:none;overflow:hidden;background:transparent;border:0;border-radius:10px 14px 14px 10px;padding:30px 26px 22px 42px;box-shadow:none;opacity:1;transform:translate(-50%,-50%);transition:none;color:#fff;display:flex;flex-direction:column;justify-content:center}
 body.login-on .login{transform:translate(-50%,-50%)}
-.login :is(h2,p,label,input,select,.btn,.back,.msg){opacity:0;transform:translateX(80px);transition:opacity .45s,transform .6s cubic-bezier(.2,.9,.3,1);transition-delay:calc(var(--k,0)*.07s)}
-body.login-on .login :is(h2,p,label,input,select,.btn,.back,.msg){opacity:1;transform:none}
+.login :is(h2,p,label,input,select,.btn,.g-or,.g-wrap,.back,.msg){opacity:0;transform:translateX(80px);transition:opacity .45s,transform .6s cubic-bezier(.2,.9,.3,1);transition-delay:calc(var(--k,0)*.07s)}
+body.login-on .login :is(h2,p,label,input,select,.btn,.g-or,.g-wrap,.back,.msg){opacity:1;transform:none}
 .login h2{color:#fff;font-size:26px}.login p{color:rgba(255,255,255,.72);margin-bottom:8px;font-size:13px}.cover i{display:none}
 .login label{color:rgba(255,255,255,.75);margin:8px 0 4px}
 .login input{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);color:#fff;padding:10px 12px}.login input:focus{outline:2px solid #fff}
@@ -96,17 +96,21 @@ body.login-on .login :is(h2,p,label,input,select,.btn,.back,.msg){opacity:1;tran
 .iconbtn{margin-top:26px;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--p);color:#fff;transition:transform .2s,background .2s}.iconbtn:hover{transform:translateY(-2px);background:var(--ink);color:var(--win)}.iconbtn svg{width:24px;height:24px}
 .cover{background:radial-gradient(120% 70% at 0% 0%,#9b50ff 0%,rgba(155,80,255,0) 60%),radial-gradient(90% 60% at 100% 100%,#4d4d58 0%,rgba(77,77,88,0) 65%),linear-gradient(160deg,#35127f 0%,#16121f 55%,#0d0d0f 100%);border:3px solid var(--ink);box-shadow:0 24px 48px rgba(13,13,15,.4),inset 14px 0 0 rgba(255,255,255,.92)}
 .cover::after{content:'';position:absolute;inset:14px 12px 14px 30px;border:1.5px solid rgba(255,255,255,.22);border-radius:8px}
-.login{padding:58px 26px 20px 44px}
-.login h2{font-size:30px;background:linear-gradient(90deg,#fff,#d4bcff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-.login label{font-size:11px;letter-spacing:.1em}
-.login input{border-radius:999px;background-color:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);padding:11px 14px 11px 42px;background-repeat:no-repeat;background-position:15px center;background-size:18px;backdrop-filter:blur(6px)}
+.login{padding:46px 26px 14px 44px}
+.login h2{font-size:26px;background:linear-gradient(90deg,#fff,#d4bcff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.login label{font-size:11px;letter-spacing:.1em;margin:6px 0 3px}
+.login input{border-radius:999px;background-color:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);padding:9px 14px 9px 42px;background-repeat:no-repeat;background-position:15px center;background-size:18px;backdrop-filter:blur(6px)}
 .login input:focus{border-color:#c9a6ff;background-color:rgba(255,255,255,.14);box-shadow:0 0 0 3px rgba(168,110,255,.35);outline:none}
 #em{background-image:url(data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27white%27%20stroke-opacity=%27.75%27%20stroke-width=%272%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Crect%20x=%273%27%20y=%275%27%20width=%2718%27%20height=%2714%27%20rx=%273%27/%3E%3Cpath%20d=%27M3%208l9%206%209-6%27/%3E%3C/svg%3E)}
 #pw{background-image:url(data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27white%27%20stroke-opacity=%27.75%27%20stroke-width=%272%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Crect%20x=%275%27%20y=%2711%27%20width=%2714%27%20height=%2710%27%20rx=%273%27/%3E%3Cpath%20d=%27M8%2011V8a4%204%200%200%201%208%200v3%27/%3E%3C/svg%3E)}
-.login .btn{background:linear-gradient(90deg,#9a4dff,#6a0fe0);color:#fff;border-radius:999px;box-shadow:0 8px 18px rgba(0,0,0,.35)}.login .btn::after{content:' →'}.login .btn:hover{background:#fff;color:#0d0d0f}
-.login .back{position:absolute;top:18px;left:46px;width:38px;height:38px;margin:0;padding:0;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;cursor:pointer;text-decoration:none}
-.login .back svg{width:18px;height:18px}.login .back:hover{background:#fff;color:#0d0d0f}
-.login .msg{min-height:30px}
+.login .btn{margin-top:10px;padding:10px;background:linear-gradient(90deg,#9a4dff,#6a0fe0);color:#fff;border-radius:999px;box-shadow:0 8px 18px rgba(0,0,0,.35)}.login .btn::after{content:' →'}.login .btn:hover{background:#fff;color:#0d0d0f}
+.login .g-or{display:flex;align-items:center;gap:8px;margin:8px 0 6px;color:rgba(255,255,255,.55);font-size:11px;text-transform:uppercase;letter-spacing:.12em}
+.login .g-or::before,.login .g-or::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.2)}
+.login .g-or[hidden],.login .g-wrap[hidden]{display:none}
+.login .g-wrap{display:flex;justify-content:center;min-height:38px}
+.login .back{position:absolute;top:14px;left:46px;width:34px;height:34px;margin:0;padding:0;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;cursor:pointer;text-decoration:none}
+.login .back svg{width:16px;height:16px}.login .back:hover{background:#fff;color:#0d0d0f}
+.login .msg{min-height:24px;margin-top:4px;font-size:12px}
 .cover{background:linear-gradient(90deg,rgba(0,0,0,.42) 0 14px,rgba(255,255,255,.14) 14px 16px,rgba(0,0,0,.2) 16px 26px,transparent 38px),linear-gradient(160deg,#2b3768 0%,#171d38 58%,#0e1223 100%);border-radius:6px 12px 12px 6px;box-shadow:0 24px 40px rgba(13,13,15,.35)}
 .cover::after{inset:14px 12px 14px 38px;border:1.5px solid rgba(214,178,106,.55);border-radius:6px}
 .edge{position:absolute;opacity:0;transition:opacity .3s;border:2px solid var(--ink);transform:translateZ(-2px)}

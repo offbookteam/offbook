@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Log in · Offbook</title>
+<meta name="offbook-google-client-id" content="">
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/app.css">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
 <div class="scene" aria-hidden="true">
@@ -30,6 +32,8 @@
       <option value="teacher">Teacher</option>
     </select>
     <button class="btn" type="submit">Log in</button>
+    <div class="g-or" id="g-or" hidden><span>or</span></div>
+    <div class="g-wrap" id="g-wrap" hidden><div id="g-btn"></div></div>
     <div class="msg" id="msg" role="status" aria-live="polite"></div>
   </form>
   <a class="back" href="index.html" title="Back to home" aria-label="Back to home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg></a>

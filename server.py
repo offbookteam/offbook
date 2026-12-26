@@ -13,7 +13,8 @@ from contextlib import contextmanager
 from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import unquote, urlparse
+from urllib.parse import quote, unquote, urlparse
+from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("OFFBOOK_DATA") or ROOT / "data").resolve()  # point at a persistent disk in production
@@ -22,6 +23,7 @@ TRUST_PROXY = ON_RENDER or os.environ.get("OFFBOOK_TRUST_PROXY") == "1"
 DB_PATH, XML_PATH = DATA / "offbook.db", DATA / "students.xml"
 SESSION_TTL, MAX_BODY = 12 * 3600, 256 * 1024
 SECURE_COOKIE = ON_RENDER or os.environ.get("OFFBOOK_SECURE") == "1"  # always on behind Render (HTTPS)
+GOOGLE_CLIENT_ID = os.environ.get("OFFBOOK_GOOGLE_CLIENT_ID", "").strip()
 SKILLS = {
     "cybersecurity": "Cybersecurity", "networking": "Networking", "3d-modelling": "3D Modelling",
     "animation": "Animation", "game-dev": "Game Development", "video-editing": "Video Editing",
@@ -30,7 +32,7 @@ SKILLS = {
     "ai-ml": "AI / ML", "app-dev": "App Development"}
 STATIC_OK = {".html", ".css", ".js", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".ico", ".webp", ".mp4", ".webm", ".woff2", ".txt"}
 SEC_HEADERS = [("X-Content-Type-Options", "nosniff"), ("X-Frame-Options", "DENY"),
-               ("Referrer-Policy", "same-origin"), ("Cross-Origin-Opener-Policy", "same-origin")]
+               ("Referrer-Policy", "same-origin"), ("Cross-Origin-Opener-Policy", "same-origin-allow-popups")]
 
 
 class ApiError(Exception):
@@ -187,6 +189,13 @@ def init_db():
     DATA.mkdir(exist_ok=True)
     with db() as con:
         con.executescript(SCHEMA)
+        cols = {r["name"] for r in con.execute("PRAGMA table_info(users)").fetchall()}
+        if "email" not in cols:
+            con.execute("ALTER TABLE users ADD COLUMN email TEXT")
+        if "google_sub" not in cols:
+            con.execute("ALTER TABLE users ADD COLUMN google_sub TEXT")
+        con.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_users_email ON users(email) WHERE email IS NOT NULL")
+        con.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_users_google_sub ON users(google_sub) WHERE google_sub IS NOT NULL")
         if con.execute("SELECT COUNT(*) c FROM users").fetchone()["c"]:
             return
         tpw, tuser = os.environ.get("OFFBOOK_TEACHER_PASSWORD"), os.environ.get("OFFBOOK_TEACHER_USER", "dru").strip().lower()
@@ -284,8 +293,12 @@ class Handler(BaseHTTPRequestHandler):
             if self.headers.get("X-Requested-With") != "offbook" or (origin and urlparse(origin).netloc != self.headers.get("Host")):
                 raise ApiError(403, "Forbidden.")
         with db() as con:
+            if ep == "config" and m == "GET":
+                return self._json(200, {"googleClientId": GOOGLE_CLIENT_ID})
             if ep == "login" and m == "POST":
                 return self._login(con)
+            if ep == "auth/google" and m == "POST":
+                return self._google_login(con)
             u = self._session(con)
             if not u:
                 raise ApiError(401, "Please log in.")
@@ -341,6 +354,9 @@ class Handler(BaseHTTPRequestHandler):
             raise ApiError(401, "Wrong username or password.")
         with FAILS_LOCK:
             FAILS.pop(k1, None)
+        self._issue_session(con, row)
+
+    def _issue_session(self, con, row):
         now = int(time.time())
         con.execute("DELETE FROM sessions WHERE expires<?", (now,))
         tok = secrets.token_urlsafe(32)
@@ -349,6 +365,53 @@ class Handler(BaseHTTPRequestHandler):
         band = "6-8" if (row["grade"] or 6) <= 8 else "9-12"
         self._json(200, {"username": row["username"], "role": row["role"], "fullName": row["full_name"], "band": band,
                          "data": json.loads(r["blob"]) if r else None}, [self._cookie(tok, SESSION_TTL)])
+
+    def _google_login(self, con):
+        if not GOOGLE_CLIENT_ID:
+            raise ApiError(501, "Google Sign-In is not configured on the server yet.")
+        o = self._body()
+        cred, role = str(o.get("credential", "")).strip(), o.get("role") or "student"
+        if role not in ("student", "teacher") or not cred:
+            raise ApiError(400, "Bad request.")
+        try:
+            with urlopen("https://oauth2.googleapis.com/tokeninfo?id_token=" + quote(cred), timeout=6) as resp:
+                info = json.loads(resp.read().decode())
+        except Exception:
+            raise ApiError(401, "Could not verify Google sign-in token.")
+        if info.get("aud") != GOOGLE_CLIENT_ID or str(info.get("email_verified", "")).lower() != "true":
+            raise ApiError(401, "Invalid Google account token.")
+        if int(info.get("exp") or 0) <= int(time.time()):
+            raise ApiError(401, "Google sign-in token expired. Please try again.")
+        sub = str(info.get("sub", "")).strip()
+        email = str(info.get("email", "")).strip().lower()
+        name = clean(info.get("name") or email.split("@")[0], 80) or "Student"
+        if not sub or not email:
+            raise ApiError(401, "Incomplete Google profile.")
+
+        row = con.execute("SELECT * FROM users WHERE google_sub=?", (sub,)).fetchone()
+        if not row:
+            row = con.execute("SELECT * FROM users WHERE lower(email)=?", (email,)).fetchone()
+            if row:
+                con.execute("UPDATE users SET google_sub=? WHERE id=?", (sub, row["id"]))
+        if row:
+            if row["role"] != role:
+                raise ApiError(403, "This Google account is registered as a %s." % row["role"])
+            return self._issue_session(con, row)
+
+        if role == "teacher":
+            raise ApiError(403, "No teacher account is linked to this Google email.")
+
+        base = re.sub(r"[^a-z0-9._-]", "", email.split("@")[0])[:18] or "student"
+        un, idx = base, 1
+        while con.execute("SELECT 1 FROM users WHERE username=?", (un,)).fetchone():
+            idx += 1
+            un = "%s%d" % (base[:16], idx)
+        con.execute("INSERT INTO users(username,pw_hash,role,full_name,grade,school,created,email,google_sub) VALUES(?,?,?,?,?,?,?,?,?)",
+                    (un, "!google-only!", "student", name, 8, "Google Sign-In", int(time.time()), email, sub))
+        con.commit()
+        sync_xml()
+        row = con.execute("SELECT * FROM users WHERE username=?", (un,)).fetchone()
+        self._issue_session(con, row)
 
     def _static(self, path):
         rel = unquote(path).lstrip("/")
