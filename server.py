@@ -23,7 +23,7 @@ TRUST_PROXY = ON_RENDER or os.environ.get("OFFBOOK_TRUST_PROXY") == "1"
 DB_PATH, XML_PATH = DATA / "offbook.db", DATA / "students.xml"
 SESSION_TTL, MAX_BODY = 12 * 3600, 256 * 1024
 SECURE_COOKIE = ON_RENDER or os.environ.get("OFFBOOK_SECURE") == "1"  # always on behind Render (HTTPS)
-GOOGLE_CLIENT_ID = os.environ.get("OFFBOOK_GOOGLE_CLIENT_ID", "").strip()
+GOOGLE_CLIENT_ID = os.environ.get("OFFBOOK_GOOGLE_CLIENT_ID", "606564234935-enfivpi2v8o6ritum1qu1r5jh7adfsim.apps.googleusercontent.com").strip()
 SKILLS = {
     "cybersecurity": "Cybersecurity", "networking": "Networking", "3d-modelling": "3D Modelling",
     "animation": "Animation", "game-dev": "Game Development", "video-editing": "Video Editing",

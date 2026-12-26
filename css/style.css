@@ -110,7 +110,7 @@ body.login-on .login :is(h2,p,label,input,select,.btn,.g-or,.g-wrap,.back,.msg){
 .login .g-wrap{display:flex;justify-content:center;min-height:38px}
 .login .back{position:absolute;top:14px;left:46px;width:34px;height:34px;margin:0;padding:0;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;cursor:pointer;text-decoration:none}
 .login .back svg{width:16px;height:16px}.login .back:hover{background:#fff;color:#0d0d0f}
-.login .msg{min-height:24px;margin-top:4px;font-size:12px}
+.login .msg{min-height:20px;margin-top:4px;font-size:11.5px;line-height:1.25}
 .cover{background:linear-gradient(90deg,rgba(0,0,0,.42) 0 14px,rgba(255,255,255,.14) 14px 16px,rgba(0,0,0,.2) 16px 26px,transparent 38px),linear-gradient(160deg,#2b3768 0%,#171d38 58%,#0e1223 100%);border-radius:6px 12px 12px 6px;box-shadow:0 24px 40px rgba(13,13,15,.35)}
 .cover::after{inset:14px 12px 14px 38px;border:1.5px solid rgba(214,178,106,.55);border-radius:6px}
 .edge{position:absolute;opacity:0;transition:opacity .3s;border:2px solid var(--ink);transform:translateZ(-2px)}
