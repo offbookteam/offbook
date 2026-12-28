@@ -28,10 +28,11 @@ const Auth={user:()=>Store.get('ob_user'),role:()=>Store.get('ob_role')||'studen
 let H=[],P={},G='6-8';
 // X = the learner's own activity: done = completed items, last = last-opened lecture per skill, notes = per-skill notes,
 // log = activity feed, days = days with activity (streak), goal = weekly goal, b = unlocked badges, pend = badge toasts waiting to show, started = skills picked.
-let X={done:{},last:{},notes:{},log:[],days:[],goal:3,b:{},pend:[],started:[]};
+let X={done:{},last:{},notes:{},log:[],days:[],goal:3,b:{},pend:[],started:[],xp:0,games:{},challenges:[]};
 try{const o=JSON.parse(Store.get('ob_data')||'null');if(o){H=o.H||H;P=o.P||P;G=o.G||G;X=Object.assign(X,o.X||{})}}catch(e){}
 const push=()=>{if(Auth.user()&&Auth.role()==='student')API('PUT','me/data',{H,P,G,X}).then(r=>{if(r.status===401){Auth.logout();location.href='/login.html'}}).catch(()=>{})};
 const save=()=>{Store.set('ob_data',JSON.stringify({H,P,G,X}));push()};
+const awardXP=(pts,note)=>{const d=new Date().toISOString().slice(0,10);X.xp=(X.xp||0)+pts;if(!X.days.includes(d))X.days.push(d);if(note){X.log.unshift({t:note,d});X.log=X.log.slice(0,25)}save()};
 const K=id=>SK.find(s=>s[0]===id),has=(s,g)=>g==='6-8'?s[4]:s[5],lvl=s=>has(s,G)||s[4]||s[5],cnt=g=>SK.filter(s=>has(s,g)).length;
 // Tutorials & activities per skill. Empty = the pages show "No tutorials available" / "No activities embedded".
 // LECTURES['python']=[{title:'Intro',src:'videos/python-1.mp4'},{title:'Loops',yt:'YOUTUBE_ID'}];

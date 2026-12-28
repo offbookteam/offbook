@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Challenges · Offbook</title>
+<meta name="description" content="Complete hands-on weekly challenges in money, AI, communication, and entrepreneurship to earn XP.">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<main class="blog-page">
+  <div class="ob-wrap">
+    <nav class="ob-tabs" aria-label="Student hub">
+      <a class="ob-tab" href="today.html">Today</a>
+      <a class="ob-tab" href="journey.html">Journey</a>
+      <a class="ob-tab" href="games.html">Games</a>
+      <a class="ob-tab active" href="challenges.html">Challenges</a>
+      <a class="ob-tab" href="skills.html">All Skills</a>
+    </nav>
+
+    <section class="ob-hero" style="align-items:flex-start;text-align:left;margin:0">
+      <span class="ob-pill">Real-World Challenges</span>
+      <h1>Ship something <span>real this week</span></h1>
+      <p class="ob-sub" style="margin-left:0">Pick a challenge, try it in real life, and log a quick reflection to earn +50 XP.</p>
+    </section>
+
+    <section class="ob-sec" style="margin-top:28px">
+      <div class="ob-grid-2" id="ch-list"></div>
+    </section>
+  </div>
+</main>
+<script src="js/data.js"></script>
+<script src="js/common.js" data-root=""></script>
+<script>
+(()=>{
+  const CHALLENGES=[
+    {id:'rupee-100',tag:'Money · +50 XP',title:'The ₹100 Challenge',desc:'Track every rupee for 3 days—or turn ₹100 into ₹150 of value by creating or fixing something.'},
+    {id:'two-sec-listen',tag:'Communication · +50 XP',title:'The 2-Second Pause',desc:'In two real conversations today, wait 2 full seconds after the other person finishes before replying.'},
+    {id:'ai-quiz-coach',tag:'AI Skills · +50 XP',title:'Build an AI Study Coach',desc:'Write a Role + Task + Format prompt that quizzes you on one tough school chapter.'},
+    {id:'five-whys-fix',tag:'Thinking · +50 XP',title:'Solve a Habit with 5 Whys',desc:'Pick one annoying habit and ask "Why?" five times on paper to find the real root fix.'}
+  ];
+  const doneSet=new Set((X.challenges||[]).map(c=>c.challengeId));
+  const list=document.getElementById('ch-list');
+
+  const draw=()=>{
+    list.innerHTML=CHALLENGES.map(c=>{
+      const isDone=doneSet.has(c.id);
+      return `<article class="ob-card solid">
+        <span class="ob-tag">${isDone?'✓ Completed · '+c.tag:c.tag}</span>
+        <h3>${c.title}</h3>
+        <p>${c.desc}</p>
+        <form data-id="${c.id}" style="margin-top:12px;display:flex;flex-direction:column;gap:10px">
+          <textarea class="ob-textarea" placeholder="What did you try or notice? (min 5 chars)" ${isDone?'disabled':''}></textarea>
+          <button class="btn" type="submit" style="margin:0" ${isDone?'disabled':''}>${isDone?'Submitted (+50 XP)':'Submit Reflection (+50 XP) →'}</button>
+        </form>
+      </article>`;
+    }).join('');
+
+    list.querySelectorAll('form').forEach(f=>{
+      f.onsubmit=async e=>{
+        e.preventDefault();
+        const id=f.dataset.id;
+        const txt=f.querySelector('textarea').value.trim();
+        if(txt.length<5){alert('Please write at least 5 characters about what you tried!');return}
+        doneSet.add(id);
+        X.challenges=X.challenges||[];
+        X.challenges.push({challengeId:id,response:txt,at:Date.now()});
+        awardXP(50,`Completed challenge: ${id}`);
+        if(Auth.user()){
+          API('POST','challenges/submit',{challengeId:id,response:txt}).catch(()=>{});
+        }
+        draw();
+      };
+    });
+  };
+
+  if(Auth.user()){
+    API('GET','challenges').then(r=>r.ok?r.json():null).then(d=>{
+      if(d&&d.submissions){d.submissions.forEach(s=>doneSet.add(s.challenge_id));draw()}
+    }).catch(()=>{});
+  }
+  draw();
+})();
+</script>
+</body>
+</html>

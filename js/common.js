@@ -16,7 +16,7 @@ const BG=`<svg class="bg" aria-hidden="true"><defs><pattern id="ic" width="260" 
 (()=>{
 const ic=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const user=Auth.user();
-const L=[['index.html','Home','<path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/>'],['skills.html','Skills','<path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/>'],['blog/','Blog','<path d="M4 19V5h16v14zM8 9h8M8 13h8M8 17h5"/>']];
+const L=[['index.html','Home','<path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/>'],['today.html','Today','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],['skills.html','Skills','<path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/>'],['blog/','Blog','<path d="M4 19V5h16v14zM8 9h8M8 13h8M8 17h5"/>']];
 if(user)L.push(['dashboard.html','Dashboard','<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>']);
 L.push(['newsletter.html','Newsletter','<path d="M3 6h18v12H3zM3 7l9 7 9-7"/>']);
 L.push(['about.html','About','<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>']);

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Today · Offbook</title>
+<meta name="description" content="Your daily Offbook hub: streak, XP, warm-up quest, games, and challenges.">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<main class="blog-page">
+  <div class="ob-wrap">
+    <nav class="ob-tabs" aria-label="Student hub">
+      <a class="ob-tab active" href="today.html">Today</a>
+      <a class="ob-tab" href="journey.html">Journey</a>
+      <a class="ob-tab" href="games.html">Games</a>
+      <a class="ob-tab" href="challenges.html">Challenges</a>
+      <a class="ob-tab" href="skills.html">All Skills</a>
+    </nav>
+
+    <section class="ob-hero" style="align-items:flex-start;text-align:left;margin:0">
+      <span class="ob-pill">Daily Hub</span>
+      <h1 id="hello">Welcome back, <span>explorer.</span></h1>
+      <p class="ob-sub" style="margin-left:0">15 minutes of real-world practice today keeps your streak alive.</p>
+    </section>
+
+    <section class="ob-sec" style="margin-top:28px">
+      <div class="ob-kpi-row">
+        <div class="ob-kpi"><span>Total XP</span><strong id="k-xp">0 XP</strong></div>
+        <div class="ob-kpi"><span>Active Days</span><strong id="k-days">0</strong></div>
+        <div class="ob-kpi"><span>Games Played</span><strong id="k-games">0</strong></div>
+        <div class="ob-kpi"><span>Challenges Done</span><strong id="k-chal">0</strong></div>
+      </div>
+
+      <div class="ob-grid-2">
+        <article class="ob-game-box">
+          <span class="ob-tag">Daily Warm-Up · +20 XP</span>
+          <h3 style="margin:10px 0 6px;font-size:20px" id="wq-q">Quick check: What is the 50/40/10 rule for pocket money?</h3>
+          <div id="wq-opts">
+            <button class="ob-choice" data-ok="1">50% Spend, 40% Save for goals, 10% Share</button>
+            <button class="ob-choice" data-ok="0">50% Snacks, 40% Games, 10% Lost</button>
+            <button class="ob-choice" data-ok="0">Wait until college to start saving</button>
+          </div>
+          <p id="wq-msg" style="margin-top:12px;font-size:14px;color:var(--mute)"></p>
+        </article>
+
+        <article class="ob-card solid">
+          <span class="ob-tag">Recommended Next</span>
+          <h3>Jump into today’s action</h3>
+          <p>Play a 3-minute skill game or submit a hands-on weekly challenge to level up your Journey.</p>
+          <div class="ob-actions" style="justify-content:flex-start;margin-top:auto;padding-top:14px">
+            <a class="btn" href="games.html">Play Games →</a>
+            <a class="ob-btn-ghost" href="challenges.html">View Challenges</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="js/data.js"></script>
+<script src="js/common.js" data-root=""></script>
+<script>
+(()=>{
+  const nm=Store.get('ob_name')||Auth.user();
+  if(nm)document.getElementById('hello').innerHTML=`Welcome back, <span>${nm}.</span>`;
+  const render=(xp,days,games,chal)=>{
+    document.getElementById('k-xp').textContent=`${xp} XP`;
+    document.getElementById('k-days').textContent=days;
+    document.getElementById('k-games').textContent=games;
+    document.getElementById('k-chal').textContent=chal;
+  };
+  const gCount=Object.values(X.games||{}).reduce((a,b)=>a+(b.plays||0),0);
+  render(X.xp||0,(X.days||[]).length,gCount,(X.challenges||[]).length);
+  if(Auth.user()){
+    API('GET','today').then(r=>r.ok?r.json():null).then(d=>{
+      if(!d)return;
+      const srvGames=Object.values(d.scores||{}).reduce((a,b)=>a+(b.plays||0),0);
+      render(Math.max(X.xp||0,d.xp||0),Math.max((X.days||[]).length,(d.days||[]).length),Math.max(gCount,srvGames),Math.max((X.challenges||[]).length,(d.submissions||[]).length));
+    }).catch(()=>{});
+  }
+  const todayKey='warmup-'+new Date().toISOString().slice(0,10);
+  const wqMsg=document.getElementById('wq-msg');
+  if(X.done&&X.done[todayKey])wqMsg.textContent='Warm-up completed today! (+20 XP earned)';
+  document.querySelectorAll('#wq-opts .ob-choice').forEach(btn=>{
+    btn.onclick=()=>{
+      if(btn.dataset.ok==='1'){
+        btn.classList.add('ok');
+        if(!X.done[todayKey]){X.done[todayKey]=1;awardXP(20,'Completed Daily Warm-up');render(X.xp,(X.days||[]).length,gCount,(X.challenges||[]).length);wqMsg.textContent='Spot on! +20 XP added to your Journey.'}
+        else wqMsg.textContent='Correct! You already claimed today’s +20 XP.';
+      }else{
+        btn.classList.add('err');
+        wqMsg.textContent='Not quite—try splitting pocket money into Spend, Save, and Share!';
+      }
+    };
+  });
+})();
+</script>
+</body>
+</html>

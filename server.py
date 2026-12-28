@@ -65,6 +65,13 @@ CREATE TABLE IF NOT EXISTS user_data(
   user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, blob TEXT NOT NULL, updated INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS sessions(
   token_hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, expires INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS game_scores(
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, game_slug TEXT NOT NULL,
+  high_score INTEGER NOT NULL DEFAULT 0, plays INTEGER NOT NULL DEFAULT 0, updated INTEGER NOT NULL,
+  PRIMARY KEY(user_id, game_slug));
+CREATE TABLE IF NOT EXISTS challenge_submissions(
+  id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  challenge_id TEXT NOT NULL, response_text TEXT NOT NULL, xp_awarded INTEGER NOT NULL DEFAULT 50, created INTEGER NOT NULL);
 """
 
 
@@ -322,6 +329,42 @@ class Handler(BaseHTTPRequestHandler):
                 con.commit()
                 sync_xml()
                 return self._json(200, {"ok": True})
+            if ep == "today" and m == "GET":
+                r = con.execute("SELECT blob FROM user_data WHERE user_id=?", (u["id"],)).fetchone()
+                blob = json.loads(r["blob"]) if r else {"H": [], "P": {}, "G": "6-8", "X": {}}
+                x = blob.get("X") or {}
+                scores = {row["game_slug"]: {"highScore": row["high_score"], "plays": row["plays"]}
+                          for row in con.execute("SELECT game_slug, high_score, plays FROM game_scores WHERE user_id=?", (u["id"],))}
+                subs = [dict(row) for row in con.execute("SELECT challenge_id, response_text, xp_awarded, created FROM challenge_submissions WHERE user_id=? ORDER BY created DESC", (u["id"],))]
+                return self._json(200, {"xp": int(x.get("xp") or 0), "days": x.get("days") or [], "goal": int(x.get("goal") or 3),
+                                        "last": x.get("last") or {}, "started": x.get("started") or [], "scores": scores, "submissions": subs})
+            if ep == "games" and m == "GET":
+                rows = con.execute("SELECT game_slug, high_score, plays, updated FROM game_scores WHERE user_id=?", (u["id"],)).fetchall()
+                return self._json(200, {"scores": {r["game_slug"]: {"highScore": r["high_score"], "plays": r["plays"], "updated": r["updated"]} for r in rows}})
+            if ep == "games/score" and m == "POST":
+                o = self._body()
+                slug = re.sub(r"[^a-z0-9-]", "", str(o.get("game", "")).lower())[:32]
+                if slug not in ("budget-bazaar", "decision-dojo", "say-it-better", "startup-sprint", "bot-builder"):
+                    raise ApiError(400, "Unknown game.")
+                score = max(0, min(1000, int(o.get("score") or 0)))
+                now = int(time.time())
+                con.execute("""INSERT INTO game_scores(user_id,game_slug,high_score,plays,updated) VALUES(?,?,?,1,?)
+                               ON CONFLICT(user_id,game_slug) DO UPDATE SET
+                               high_score=MAX(game_scores.high_score, excluded.high_score),
+                               plays=game_scores.plays+1, updated=excluded.updated""", (u["id"], slug, score, now))
+                return self._json(200, {"ok": True, "game": slug, "score": score})
+            if ep == "challenges" and m == "GET":
+                rows = con.execute("SELECT challenge_id, response_text, xp_awarded, created FROM challenge_submissions WHERE user_id=? ORDER BY created DESC", (u["id"],)).fetchall()
+                return self._json(200, {"submissions": [dict(r) for r in rows]})
+            if ep == "challenges/submit" and m == "POST":
+                o = self._body()
+                cid = re.sub(r"[^a-z0-9-]", "", str(o.get("challengeId", "")).lower())[:48]
+                resp_txt = clean(o.get("response"), 600)
+                if not cid or len(resp_txt) < 5:
+                    raise ApiError(400, "Please write a short reflection (at least 5 characters).")
+                con.execute("INSERT INTO challenge_submissions(user_id,challenge_id,response_text,xp_awarded,created) VALUES(?,?,?,?,?)",
+                            (u["id"], cid, resp_txt, 50, int(time.time())))
+                return self._json(201, {"ok": True, "challengeId": cid, "xp": 50})
             if u["role"] != "teacher":
                 raise ApiError(403, "Teachers only.")
             if ep == "students.xml" and m == "GET":
