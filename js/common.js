@@ -49,4 +49,5 @@ const QT={space:['“You cannot teach someone directly; <span>you can only help 
 const hq=document.querySelector('.hero h1'),hb=document.querySelector('.hero .by');
 if(hq&&hb){b.classList.add('pin');if(QT[skin]){hq.innerHTML=QT[skin][0];hb.textContent=QT[skin][1]}}
 const go=$('go');if(go&&user){go.href=R+'skills.html';go.textContent='Continue'}
+if(!document.querySelector('.ob-dir')&&!document.querySelector('.scene')){const host=document.querySelector('.ob-wrap')||document.querySelector('#app')||document.querySelector('main');if(host){const dir=document.createElement('nav');dir.className='ob-dir';dir.setAttribute('aria-label','Site directory');dir.innerHTML=`<a href="${R}safety.html">Safety</a><a href="${R}privacy.html">Privacy</a><a href="${R}terms.html">Terms</a><a href="${R}refunds.html">Refunds and cancellation</a><a href="${R}faq.html">FAQ</a><a href="${R}showcase.html">Showcase</a>`;host.appendChild(dir)}}
 })();

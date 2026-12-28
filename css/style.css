@@ -143,4 +143,8 @@ body.login-on .login :is(h2,p,label,input,select,.btn,.g-or,.g-wrap,.back,.msg){
 .theme .ti{width:20px;height:20px;display:block;margin:auto}
 .tpick button{display:flex;align-items:center;gap:10px}.tpick .ti{width:18px;height:18px;flex:none}
 body.pin .menu{transform:none!important;box-shadow:none}body.pin .scrim{display:none}body.pin .menu .x{display:none}
+.ob-dir{margin:52px auto 12px;border-top:1px solid var(--line);padding-top:26px;display:grid;grid-template-columns:repeat(3,minmax(140px,1fr));gap:14px 24px;max-width:760px;text-align:left}
+.ob-dir a{color:var(--mute);text-decoration:none;font-size:14.5px;font-weight:600;transition:color .2s}
+.ob-dir a:hover{color:var(--p)}
+@media (max-width:600px){.ob-dir{grid-template-columns:repeat(2,1fr)}}
 body.pin header{z-index:60}body.pin .hero{left:88px}
