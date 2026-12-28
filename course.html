@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Course · Offbook</title>
+<meta name="description" content="Watch, try, twist, and make in this hands-on Offbook course.">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<main class="blog-page">
+  <div class="ob-wrap">
+    <nav class="ob-tabs" aria-label="Student hub">
+      <a class="ob-tab" href="today.html">Today</a>
+      <a class="ob-tab" href="journey.html">← Back to Journey</a>
+      <a class="ob-tab" href="games.html">Games</a>
+      <a class="ob-tab" href="challenges.html">Challenges</a>
+    </nav>
+
+    <div id="c-root"></div>
+  </div>
+</main>
+<script src="js/data.js"></script>
+<script src="js/common.js" data-root=""></script>
+<script>
+(()=>{
+  const params=new URLSearchParams(location.search);
+  const slug=params.get('slug')||'money-skills';
+  const c=C(slug)||COURSES[0];
+  const z=Z(c.track)||ZONES[0];
+  const root=document.getElementById('c-root');
+  document.title=`${c.shortTitle||c.title} · Offbook`;
+
+  const steps=[
+    {k:'watch',tag:'Step 1 · Watch',title:'One clear idea',body:`<strong>${c.title}:</strong> ${c.promise} Read the core idea slowly—no rush, no memorization.`},
+    {k:'try',tag:'Step 2 · Try',title:'Hands-on check',q:`Why do we practice ${c.shortTitle||c.title} through real mini-projects instead of just reading definitions?`,opts:['Because doing builds real decision-making muscle you remember','Only to finish homework faster'],ok:0,kube:'Oops, good try! Kube tip: reading alone fades fast—building makes it stick (+10 bounce-back XP).'},
+    {k:'twist',tag:'Step 3 · Twist',title:'A harder real-world scenario',q:`If your first attempt at "${c.capstone}" hits a snag, what should you do next?`,opts:['Quit and switch topics','Inspect what broke, tweak one thing, and test again'],ok:1,kube:'Oops, good try! Bouncing back and adjusting one variable is how builders learn (+10 bounce-back XP).'},
+    {k:'make',tag:'Step 4 · Make',title:'Your Capstone Output',body:`<strong>Your real-world build:</strong> ${c.capstone}`}
+  ];
+
+  let active=0, bounced=false;
+
+  const render=()=>{
+    const pct=(P&&P[c.slug])||0;
+    const s=steps[active];
+    let interactive='';
+    if(s.q){
+      interactive=`<p style="font-weight:600;margin:14px 0 8px">${s.q}</p>
+        <div>${s.opts.map((o,i)=>`<button class="ob-choice" data-i="${i}">${o}</button>`).join('')}</div>
+        <p id="c-fb" style="margin-top:12px;font-size:14px;color:var(--mute)"></p>`;
+    }else{
+      interactive=`<p style="margin-top:10px;line-height:1.68;color:var(--mute)">${s.body}</p>`;
+    }
+
+    root.innerHTML=`<section class="ob-hero" style="align-items:flex-start;text-align:left;margin:0">
+        <span class="ob-pill">${z.zone} · ${c.level?'Level '+c.level:'Essentials'} · ${pct}%</span>
+        <h1>${c.shortTitle||c.title}</h1>
+        <p class="ob-sub" style="margin-left:0">${c.promise}</p>
+      </section>
+      <section class="ob-sec" style="margin-top:24px">
+        <div class="ob-tabs">${steps.map((st,i)=>`<button class="ob-tab ${i===active?'active':''}" data-s="${i}">${st.tag}</button>`).join('')}</div>
+        <div class="ob-game-box">
+          <span class="ob-tag">${s.tag}</span>
+          <h2 style="margin:10px 0 6px">${s.title}</h2>
+          ${interactive}
+          <div class="ob-actions" style="justify-content:flex-start;margin-top:20px">
+            ${active<steps.length-1
+              ? `<button class="btn" id="c-next" style="margin:0">Continue to Step ${active+2} →</button>`
+              : `<button class="btn" id="c-done" style="margin:0">${pct>=100?'Completed ✓ (+100 XP)':'Complete Course & Unlock Next →'}</button>`}
+          </div>
+        </div>
+      </section>`;
+
+    root.querySelectorAll('.ob-tabs button').forEach(b=>b.onclick=()=>{active=Number(b.dataset.s);render()});
+    if(s.q){
+      root.querySelectorAll('.ob-choice').forEach(b=>{
+        b.onclick=()=>{
+          const idx=Number(b.dataset.i);
+          const fb=document.getElementById('c-fb');
+          if(idx===s.ok){
+            b.classList.add('ok');
+            fb.textContent=bounced?'Nice bounce back! +10 bonus XP earned.':'Spot on! Move on to the next step.';
+            if(bounced){awardXP(10,`Bounce-back in ${c.shortTitle||c.title}`);bounced=false}
+          }else{
+            b.classList.add('err');
+            bounced=true;
+            fb.textContent=s.kube;
+          }
+        };
+      });
+    }
+    const nxt=document.getElementById('c-next');
+    if(nxt)nxt.onclick=()=>{
+      P[c.slug]=Math.max(P[c.slug]||0,Math.round(((active+1)/steps.length)*100));
+      save();
+      active++;
+      render();
+    };
+    const dn=document.getElementById('c-done');
+    if(dn)dn.onclick=()=>{
+      if((P[c.slug]||0)<100){
+        P[c.slug]=100;
+        if(!H.includes(c.slug))H.push(c.slug);
+        awardXP(100,`Completed ${c.shortTitle||c.title}`);
+      }
+      location.href='journey.html';
+    };
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>

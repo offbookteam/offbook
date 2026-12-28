@@ -3,13 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My Journey · Offbook</title>
-<meta name="description" content="Track your Offbook skill progression, XP, and milestones across all tracks.">
+<title>Your Journey · Offbook</title>
+<meta name="description" content="Your Offbook Journey across 9 zones and 3 levels. Courses unlock one at a time so you finish what you start.">
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/pages.css">
+<style>
+  .j-bridge{margin-bottom:20px}
+  .j-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  @media (max-width:780px){.j-grid{grid-template-columns:1fr}}
+  .j-zone{background:var(--soft);border:1px solid var(--line);border-radius:22px;padding:20px;backdrop-filter:blur(12px);display:flex;flex-direction:column;gap:12px}
+  .j-zhead{display:flex;align-items:center;gap:10px}
+  .j-dot{width:11px;height:11px;border-radius:50%;flex:none}
+  .j-zhead h2{margin:0;font-size:18px;font-weight:700;color:var(--ink)}
+  .j-list{display:flex;flex-direction:column;gap:10px}
+  .j-tile{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink);transition:border-color .2s,transform .15s}
+  .j-tile:hover{border-color:var(--p);transform:translateY(-1px)}
+  .j-tile.locked{border-style:dashed;background:transparent;opacity:.82}
+  .j-tile.in_progress{border-color:var(--p);box-shadow:0 0 0 1px var(--p)}
+  .j-tile h3{margin:0;font-size:15.5px;font-weight:700;color:var(--ink)}
+  .j-tile p{margin:4px 0 0;font-size:13.5px;line-height:1.45;color:var(--mute)}
+  .j-choice{margin-top:6px!important;font-size:12px!important;font-weight:700;color:var(--ink)!important;opacity:.82}
+  .j-badge{flex:none;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+  .j-badge.locked{background:var(--soft);color:var(--mute);border:1px solid var(--line)}
+  .j-badge.available{background:var(--p);color:#fff}
+  .j-badge.in_progress{background:#facc15;color:#1a1000}
+  .j-badge.completed{background:#22c55e;color:#052e16}
+  .j-empty{margin:0;font-size:14px;color:var(--mute)}
+</style>
 </head>
 <body>
 <main class="blog-page">
@@ -19,23 +42,19 @@
       <a class="ob-tab active" href="journey.html">Journey</a>
       <a class="ob-tab" href="games.html">Games</a>
       <a class="ob-tab" href="challenges.html">Challenges</a>
-      <a class="ob-tab" href="skills.html">All Skills</a>
+      <a class="ob-tab" href="skills.html">9 Zones</a>
     </nav>
 
     <section class="ob-hero" style="align-items:flex-start;text-align:left;margin:0">
-      <span class="ob-pill">Skill Journey</span>
-      <h1>Your learning <span>milestone map</span></h1>
-      <p class="ob-sub" style="margin-left:0">Every game played, challenge shipped, and skill completed levels up your Journey.</p>
+      <span class="ob-pill">9 Zones · One Road Ahead</span>
+      <h1>Your journey</h1>
+      <p class="ob-sub" id="j-sub" style="margin-left:0">Level 1. Every course is on the map. They open one at a time, so you finish what you start.</p>
+      <div class="ob-tabs" id="j-lvls" style="margin-top:16px;margin-bottom:0"></div>
     </section>
 
-    <section class="ob-sec" style="margin-top:28px">
-      <div class="ob-kpi-row">
-        <div class="ob-kpi"><span>Current Level</span><strong id="j-lvl">Level 1</strong></div>
-        <div class="ob-kpi"><span>Total XP</span><strong id="j-xp">0 XP</strong></div>
-        <div class="ob-kpi"><span>Skills Started</span><strong id="j-sk">0</strong></div>
-      </div>
-
-      <div class="ob-grid-3" id="j-grid"></div>
+    <section class="ob-sec" style="margin-top:24px">
+      <div id="j-bridge" class="j-bridge"></div>
+      <div id="j-zones" class="j-grid"></div>
     </section>
   </div>
 </main>
@@ -43,24 +62,61 @@
 <script src="js/common.js" data-root=""></script>
 <script>
 (()=>{
-  const xp=X.xp||0,lvl=Math.floor(xp/100)+1;
-  document.getElementById('j-lvl').textContent=`Level ${lvl}`;
-  document.getElementById('j-xp').textContent=`${xp} XP`;
-  const startedCount=Object.keys(P||{}).filter(k=>(P[k]||0)>0).length;
-  document.getElementById('j-sk').textContent=startedCount;
-  const grid=document.getElementById('j-grid');
-  grid.innerHTML=SK.slice(0,9).map(s=>{
-    const pct=(P&&P[s[0]])||0;
-    return `<article class="ob-card">
-      <span class="ob-tag">${s[2]} ${pct}% complete</span>
-      <h3>${s[1]}</h3>
-      <p>${s[4]||s[5]||'Hands-on skill track'}</p>
-      <div style="height:8px;border-radius:999px;background:var(--card);border:1px solid var(--line);overflow:hidden;margin-top:6px">
-        <div style="height:100%;width:${pct}%;background:var(--p);border-radius:999px"></div>
+  const LABELS={locked:'Locked',available:'Ready to start',in_progress:'In progress',completed:'Completed'};
+  let level=Number(X.level)||1;
+  if(level<1||level>3)level=1;
+
+  const lvlsEl=document.getElementById('j-lvls');
+  const subEl=document.getElementById('j-sub');
+  const bridgeEl=document.getElementById('j-bridge');
+  const zonesEl=document.getElementById('j-zones');
+
+  const tileHtml=(c,note,st)=>{
+    const href=st==='locked'?`course.html?slug=${c.slug}&preview=1`:`course.html?slug=${c.slug}`;
+    return `<a class="j-tile ${st}" href="${href}">
+      <div>
+        <h3>${c.shortTitle||c.title}</h3>
+        <p>${c.promise}</p>
+        ${note?`<p class="j-choice">${note}</p>`:''}
       </div>
-      <div style="margin-top:auto;padding-top:10px"><a class="ob-btn-ghost" href="skill/${s[0]}.html">Continue track →</a></div>
-    </article>`;
-  }).join('');
+      <span class="j-badge ${st}">${LABELS[st]}</span>
+    </a>`;
+  };
+
+  const render=()=>{
+    subEl.textContent=`Level ${level}. Every course is on the map. They open one at a time, so you finish what you start.`;
+    lvlsEl.innerHTML=[1,2,3].map(l=>`<button class="ob-tab ${l===level?'active':''}" data-l="${l}">Level ${l}</button>`).join('');
+    lvlsEl.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+      level=Number(b.dataset.l);
+      X.level=level;save();
+      render();
+    });
+
+    if(level>=2){
+      const bst=getCourseState('bridge',level);
+      bridgeEl.innerHTML=tileHtml(BRIDGE,'Start here: the Level 1 essentials',bst);
+    }else{
+      bridgeEl.innerHTML='';
+    }
+
+    zonesEl.innerHTML=ZONES.map(z=>{
+      const list=COURSES.filter(c=>c.track===z.slug&&c.level===level)
+        .sort((a,b)=>(a.order??SLOTS[a.slot]?.order??99)-(b.order??SLOTS[b.slot]?.order??99));
+      const body=list.length===0
+        ? `<p class="j-empty">Opens at a later level.</p>`
+        : `<div class="j-list">${list.map(c=>{
+            const st=getCourseState(c.slug,level);
+            const note=c.slot?`Choice: ${SLOTS[c.slot].title}`:'';
+            return tileHtml(c,note,st);
+          }).join('')}</div>`;
+      return `<section class="j-zone">
+        <div class="j-zhead"><span class="j-dot" style="background:${z.color}"></span><h2>${z.zone}</h2></div>
+        ${body}
+      </section>`;
+    }).join('');
+  };
+
+  render();
 })();
 </script>
 </body>

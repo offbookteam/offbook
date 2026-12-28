@@ -3,16 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Skills · Offbook</title>
+<title>9 Zones &amp; Courses · Offbook</title>
+<meta name="description" content="Explore all 9 zones and 42 hands-on courses across Levels 1, 2, and 3 on Offbook.">
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/pages.css">
 </head>
-<body data-page="skills">
-<main id="app"></main>
+<body>
+<main class="blog-page">
+  <div class="ob-wrap">
+    <nav class="ob-tabs" aria-label="Student hub">
+      <a class="ob-tab" href="today.html">Today</a>
+      <a class="ob-tab" href="journey.html">Journey</a>
+      <a class="ob-tab" href="games.html">Games</a>
+      <a class="ob-tab" href="challenges.html">Challenges</a>
+      <a class="ob-tab active" href="skills.html">9 Zones</a>
+    </nav>
+
+    <section class="ob-hero" style="align-items:flex-start;text-align:left;margin:0">
+      <span class="ob-pill">The World · 42 Courses</span>
+      <h1>9 zones, <span>one road ahead</span></h1>
+      <p class="ob-sub" style="margin-left:0">Every topic is on the map from day one. Filter by zone or search any course to start learning.</p>
+    </section>
+
+    <section class="ob-sec" style="margin-top:24px">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px">
+        <div class="ob-tabs" id="z-tabs" style="margin-bottom:0"></div>
+        <input id="z-q" type="search" placeholder="Search courses..." style="padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:14.5px Fredoka,sans-serif;min-width:220px">
+      </div>
+      <div class="ob-grid-3" id="z-grid"></div>
+    </section>
+  </div>
+</main>
 <script src="js/data.js"></script>
 <script src="js/common.js" data-root=""></script>
-<script src="js/app.js"></script>
+<script>
+(()=>{
+  let activeZone='all', query='';
+  const tabs=document.getElementById('z-tabs'), grid=document.getElementById('z-grid'), qEl=document.getElementById('z-q');
+
+  const drawTabs=()=>{
+    tabs.innerHTML=`<button class="ob-tab ${activeZone==='all'?'active':''}" data-z="all">All 9 Zones (${COURSES.length})</button>`+
+      ZONES.map(z=>`<button class="ob-tab ${activeZone===z.slug?'active':''}" data-z="${z.slug}">${z.zone}</button>`).join('');
+    tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{activeZone=b.dataset.z;drawTabs();drawGrid()});
+  };
+
+  const drawGrid=()=>{
+    const q=query.trim().toLowerCase();
+    const list=COURSES.filter(c=>(activeZone==='all'||c.track===activeZone)&&(!q||c.title.toLowerCase().includes(q)||c.promise.toLowerCase().includes(q)||(c.shortTitle||'').toLowerCase().includes(q)));
+    if(!list.length){grid.innerHTML='<p style="color:var(--mute)">No courses matched your search.</p>';return}
+    grid.innerHTML=list.map(c=>{
+      const z=Z(c.track);
+      const pct=(P&&P[c.slug])||0;
+      const st=getCourseState(c.slug,c.level);
+      const label=st==='completed'?'Completed':st==='in_progress'?`${pct}% done`:`Level ${c.level}`;
+      return `<article class="ob-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--mute)"><i style="width:9px;height:9px;border-radius:50%;background:${z.color};display:inline-block"></i>${z.zone}</span>
+          <span class="ob-tag">${label}</span>
+        </div>
+        <h3>${c.shortTitle||c.title}</h3>
+        <p>${c.promise}</p>
+        <div style="margin-top:auto;padding-top:10px"><a class="ob-btn-ghost" href="course.html?slug=${c.slug}">Open course →</a></div>
+      </article>`;
+    }).join('');
+  };
+
+  qEl.oninput=()=>{query=qEl.value;drawGrid()};
+  drawTabs();drawGrid();
+})();
+</script>
 </body>
 </html>

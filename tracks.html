@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Skill Tracks · Offbook</title>
-<meta name="description" content="Explore 15+ hands-on skill tracks on Offbook—Money, AI, Python, Web Dev, Cybersecurity, Communication, Business, and more.">
+<title>9 Zones &amp; Tracks · Offbook</title>
+<meta name="description" content="Explore Offbook's 9 zones and 42 hands-on courses across Levels 1, 2, and 3.">
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/style.css">
@@ -15,28 +15,37 @@
 <main class="blog-page">
   <div class="ob-wrap">
     <section class="ob-hero">
-      <span class="ob-pill">15+ Hands-On Tracks</span>
-      <h1>Explore <span>Skill Tracks</span></h1>
-      <p class="ob-sub">Every track blends bite-sized concepts, interactive mini-games, and real projects you can build in 15 minutes a day.</p>
+      <span class="ob-pill">The World</span>
+      <h1>9 zones, <span>one road ahead</span></h1>
+      <p class="ob-sub">Every topic is on the map from day one. Courses unlock one at a time, so you finish what you start.</p>
       <div class="ob-actions">
-        <a class="btn" href="skills.html">Open Skill Picker →</a>
-        <a class="ob-btn-ghost" href="journey.html">View My Journey</a>
+        <a class="btn" href="journey.html">Open My Journey →</a>
+        <a class="ob-btn-ghost" href="skills.html">Browse All 42 Courses</a>
       </div>
     </section>
 
     <section class="ob-sec">
-      <div class="ob-grid-3">
-        <article class="ob-card"><span class="ob-tag">Tech &amp; Code</span><h3>Python &amp; Logic</h3><p>Loops, functions, mini-automations, and problem-solving in Python.</p><a class="ob-btn-ghost" href="skill/python.html">Open track →</a></article>
-        <article class="ob-card"><span class="ob-tag">Web</span><h3>Web Development</h3><p>Build real responsive pages with HTML, CSS, and interactive JS.</p><a class="ob-btn-ghost" href="skill/web-dev.html">Open track →</a></article>
-        <article class="ob-card"><span class="ob-tag">Future Tech</span><h3>AI / ML &amp; Prompting</h3><p>Use Role + Task + Format prompting and build your first AI workflow.</p><a class="ob-btn-ghost" href="skill/ai-ml.html">Open track →</a></article>
-        <article class="ob-card"><span class="ob-tag">Security</span><h3>Cybersecurity</h3><p>Passphrases, 2FA, phishing defense, and safe digital habits.</p><a class="ob-btn-ghost" href="skill/cybersecurity.html">Open track →</a></article>
-        <article class="ob-card"><span class="ob-tag">Creative</span><h3>Graphics &amp; 3D</h3><p>Visual hierarchy, Blender mesh basics, animation, and video editing.</p><a class="ob-btn-ghost" href="skill/graphics.html">Open track →</a></article>
-        <article class="ob-card"><span class="ob-tag">Real Life</span><h3>Money, Business &amp; Speaking</h3><p>Practice budgeting, pricing, pitching, and leadership in interactive games.</p><a class="ob-btn-ghost" href="games.html">Play skill games →</a></article>
-      </div>
+      <div class="ob-grid-3" id="tr-zones"></div>
     </section>
   </div>
 </main>
 <script src="js/data.js"></script>
 <script src="js/common.js" data-root=""></script>
+<script>
+(()=>{
+  const el=document.getElementById('tr-zones');
+  el.innerHTML=ZONES.map(z=>{
+    const all=COURSES.filter(c=>c.track===z.slug);
+    const lvls=[1,2,3].map(l=>{const n=all.filter(c=>c.level===l).length;return n?`Level ${l}: ${n}`:null}).filter(Boolean).join(', ');
+    return `<article class="ob-card solid">
+      <span style="display:block;width:36px;height:6px;border-radius:999px;background:${z.color};margin-bottom:4px"></span>
+      <h3>${z.zone}</h3>
+      <p>${z.name}</p>
+      <p style="margin-top:auto;padding-top:8px;font-size:12.5px;font-weight:600;color:var(--ink)">${all.length} courses · <span style="color:var(--mute);font-weight:500">${lvls}</span></p>
+      <a class="ob-btn-ghost" href="skills.html" style="margin-top:8px">Explore zone →</a>
+    </article>`;
+  }).join('');
+})();
+</script>
 </body>
 </html>

@@ -25,11 +25,28 @@ SESSION_TTL, MAX_BODY = 12 * 3600, 256 * 1024
 SECURE_COOKIE = ON_RENDER or os.environ.get("OFFBOOK_SECURE") == "1"  # always on behind Render (HTTPS)
 GOOGLE_CLIENT_ID = os.environ.get("OFFBOOK_GOOGLE_CLIENT_ID", "606564234935-enfivpi2v8o6ritum1qu1r5jh7adfsim.apps.googleusercontent.com").strip()
 SKILLS = {
-    "cybersecurity": "Cybersecurity", "networking": "Networking", "3d-modelling": "3D Modelling",
-    "animation": "Animation", "game-dev": "Game Development", "video-editing": "Video Editing",
-    "typing": "Typing & Keyboard", "workspace": "Microsoft / Google Workspace", "graphics": "Graphics Design",
-    "web-dev": "Web Development", "python": "Python", "c-cpp": "C / C++", "linux": "Linux / CLI",
-    "ai-ml": "AI / ML", "app-dev": "App Development"}
+    "bridge": "Bridge: Offbook Essentials",
+    "money-skills": "Money Mint", "critical-thinking": "Critical Thinking, Logic & Ethics",
+    "learning-how-to-learn": "Learning How to Learn", "cyber-safety": "Cyber Safety & Digital Citizenship",
+    "communication": "Communication", "everyday-math": "Everyday Math & Data Sense",
+    "how-computers-work": "How Computers & the Internet Work", "ai-literacy": "AI Literacy & Responsible AI",
+    "block-coding": "Computational Thinking & Block Coding", "scientific-thinking": "Scientific Thinking & Research",
+    "habits-wellbeing": "Habits, Well-Being & Resilience", "english-writing": "English Communication & Writing",
+    "visual-design": "Visual Design & Creativity", "entrepreneurship": "Entrepreneurship & Startup Basics",
+    "spreadsheets": "Spreadsheets & Data Literacy", "python-1": "Python Programming I",
+    "design-thinking": "Design Thinking & Product/UX", "web-dev-1": "Web Development I: HTML & CSS",
+    "video-content": "Video, Audio & Content Creation", "electronics-robotics": "Electronics, Robotics & Making",
+    "game-design": "Game Design & Development Basics", "teamwork-leadership": "Teamwork & Leadership",
+    "economics": "Economics Foundations", "marketing": "Marketing, Branding & Social Media",
+    "climate": "Climate, Energy & Sustainability", "civics": "Civics, History & Global Awareness",
+    "human-body": "Human Body, Health & Nutrition", "mind-behaviour": "Understanding Mind & Behaviour",
+    "logical-math": "Logical Math & Problem Solving", "world-language": "World Language Starter",
+    "generative-ai": "Generative AI & Automation", "python-2": "Python II: Data Structures",
+    "data-analysis": "Data Analysis with Python", "web-dev-2": "Web Development II: JS & Git",
+    "databases": "Databases & SQL Basics", "mobile-app": "Build Your First Mobile App",
+    "machine-learning": "Machine Learning Basics", "math-future": "Math for the Future",
+    "frontier-science": "Frontier Science Lab", "career-portfolio": "Career Exploration & Portfolio",
+    "academic-english": "English for Academic Writing", "capstone": "Capstone: Build & Launch"}
 STATIC_OK = {".html", ".css", ".js", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".ico", ".webp", ".mp4", ".webm", ".woff2", ".txt", ".xml"}
 SEC_HEADERS = [("X-Content-Type-Options", "nosniff"), ("X-Frame-Options", "DENY"),
                ("Referrer-Policy", "same-origin"), ("Cross-Origin-Opener-Policy", "same-origin-allow-popups")]
