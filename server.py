@@ -30,7 +30,7 @@ SKILLS = {
     "typing": "Typing & Keyboard", "workspace": "Microsoft / Google Workspace", "graphics": "Graphics Design",
     "web-dev": "Web Development", "python": "Python", "c-cpp": "C / C++", "linux": "Linux / CLI",
     "ai-ml": "AI / ML", "app-dev": "App Development"}
-STATIC_OK = {".html", ".css", ".js", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".ico", ".webp", ".mp4", ".webm", ".woff2", ".txt"}
+STATIC_OK = {".html", ".css", ".js", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".ico", ".webp", ".mp4", ".webm", ".woff2", ".txt", ".xml"}
 SEC_HEADERS = [("X-Content-Type-Options", "nosniff"), ("X-Frame-Options", "DENY"),
                ("Referrer-Policy", "same-origin"), ("Cross-Origin-Opener-Policy", "same-origin-allow-popups")]
 
