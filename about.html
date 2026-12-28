@@ -13,14 +13,144 @@
 <meta property="og:url" content="https://offbook.co.in/about.html">
 <meta property="og:image" content="https://offbook.co.in/assets/logo.png">
 <link rel="icon" href="assets/logo.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/pages.css">
+<style>
+  .about-v2{max-width:1060px;margin:0 auto;padding:clamp(22px,4vw,48px) clamp(16px,4vw,32px) 64px;color:var(--ink)}
+  .about-hero{max-width:740px;margin:0 auto;text-align:center}
+  .about-pill{display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--p);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+  .about-hero h1{margin-top:16px;font-size:clamp(30px,4.8vw,50px);font-weight:700;line-height:1.12;letter-spacing:-.02em;color:var(--ink)}
+
+  .about-problem{margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:26px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:26px;padding:clamp(22px,4vw,40px);backdrop-filter:blur(12px)}
+  .about-problem h2{font-size:clamp(22px,3vw,26px);font-weight:700;margin:0 0 10px;color:var(--ink)}
+  .about-problem p{margin:0;color:var(--mute);font-size:15.5px;line-height:1.68}
+  .about-problem-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;backdrop-filter:blur(10px)}
+  .about-problem-card p{color:var(--ink)}
+  .about-problem-card strong{color:var(--p);font-weight:700}
+
+  .about-sec{margin-top:52px}
+  .about-sec h2{font-size:clamp(24px,3.2vw,30px);font-weight:700;letter-spacing:-.01em;margin:0 0 20px;color:var(--ink)}
+  .about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:18px}
+
+  .about-card{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:24px;backdrop-filter:blur(12px);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+  .about-card:hover{transform:translateY(-3px);border-color:var(--p);box-shadow:0 14px 32px rgba(0,0,0,.14)}
+  .about-num{display:inline-block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;font-weight:700;color:var(--p)}
+  .about-card h3{margin:8px 0 8px;font-size:20px;font-weight:700;color:var(--ink)}
+  .about-card p{margin:0;font-size:14.5px;line-height:1.6;color:var(--mute)}
+
+  .about-step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;backdrop-filter:blur(12px);transition:transform .22s ease,border-color .22s ease}
+  .about-step:hover{transform:translateY(-3px);border-color:var(--p)}
+  .about-badge{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--p);color:#fff;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;font-weight:700}
+  .about-step h3{margin:16px 0 6px;font-size:18px;font-weight:700;color:var(--ink)}
+  .about-step p{margin:0;font-size:14.5px;line-height:1.6;color:var(--mute)}
+
+  .about-team-card{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:26px 20px;text-align:center;backdrop-filter:blur(12px);transition:transform .22s ease,border-color .22s ease}
+  .about-team-card:hover{transform:translateY(-3px);border-color:var(--p)}
+  .about-avatar{margin:0 auto;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--p);color:#fff;font-size:18px;font-weight:700;letter-spacing:.04em}
+  .about-team-card h3{margin:16px 0 4px;font-size:18px;font-weight:700;color:var(--ink)}
+  .about-team-card p{margin:0;font-size:14px;color:var(--mute)}
+
+  .about-cta{margin-top:52px;border-radius:26px;padding:clamp(28px,5vw,48px) clamp(20px,4vw,40px);text-align:center;background:linear-gradient(135deg,#1b1035 0%,#2d1863 100%);border:1px solid rgba(205,184,255,.22);color:#fff}
+  .about-cta h2{margin:0;font-size:clamp(24px,3.6vw,32px);font-weight:700;color:#fff}
+  .about-cta p{margin:10px auto 0;max-width:52ch;font-size:15.5px;line-height:1.6;color:rgba(255,255,255,.82)}
+  .about-cta .btn{margin-top:22px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+
+  /* Theme-specific polish for Space & Black Hole */
+  :root[data-theme="dark"] .about-cta{background:linear-gradient(135deg,#1b1035 0%,#120a24 100%);border-color:var(--line)}
+  .about-v2 h1,.about-v2 h2,.about-v2 h3{font-family:inherit}
+  .about-v2 .about-cta{box-shadow:0 18px 44px rgba(0,0,0,.22)}
+</style>
 </head>
 <body>
-<main class="blog-page doc"><h1>School taught us the syllabus. Nobody taught us life.</h1>
-<div class="duo"><div><h2>The problem we couldn’t ignore</h2><p>Between Class 6 and Class 12, students spend six critical years memorizing a syllabus they may rarely use again—while money, communication, AI, entrepreneurship, and critical thinking are left to chance.</p></div><div><p>Offbook exists to replace mindless scrolling with<!-- --> <strong>learning by doing</strong>. Our mission is simple: give every student practical projects, clear guidance, and habits they can use immediately.</p></div></div><section class="steps"><h2>What we believe</h2><div><div><span>01</span><h3>Learn by doing</h3><p>For the things we have to learn before we can do them, we learn by doing them—through real projects, not passive memorization.</p></div><div><span>02</span><h3>Go beyond the book</h3><p>Grades matter, but money sense, communication, AI fluency, and curiosity decide how students thrive outside the classroom.</p></div><div><span>03</span><h3>Build it with schools and parents</h3><p>Real change happens when students, parents, and educators work together with practical tools that fit everyday life.</p></div></div></section><section class="steps"><h2>Where we are</h2><div><div><span>1</span><h3>The idea</h3><p>Seeing bright Class 6–12 students graduate without basic money, tech, or communication skills.</p></div><div><span>2</span><h3>The curriculum</h3><p>Designing 15+ hands-on skill tracks—from Money and Business to Python, AI, and Cybersecurity.</p></div><div><span>3</span><h3>The platform &amp; journal</h3><p>Launching Offbook’s interactive learning app alongside weekly practical guides right here on the blog.</p></div></div></section><section class="team"><h2>Meet the team</h2><div><div><div>AS</div><h3>Adhiraj Shahi</h3><p>Growth and Partnerships</p></div><div><div>DR</div><h3>Dhruv Rajput</h3><p>Technology and Operations</p></div><div><div>SS</div><h3>Sudhanshu Sudhakar</h3><p>Strategy and Operations</p></div></div></section></main>
+<main class="blog-page">
+  <div class="about-v2">
+    <header class="about-hero">
+      <span class="about-pill">Our Story</span>
+      <h1>School taught us the syllabus. Nobody taught us life.</h1>
+    </header>
+
+    <section class="about-problem" aria-labelledby="problem-heading">
+      <div>
+        <h2 id="problem-heading">The problem we couldn’t ignore</h2>
+        <p>Between Class 6 and Class 12, students spend six critical years memorizing a syllabus they may rarely use again—while money, communication, AI, entrepreneurship, and critical thinking are left to chance.</p>
+      </div>
+      <div class="about-problem-card">
+        <p>Offbook exists to replace mindless scrolling with <strong>learning by doing</strong>. Our mission is simple: give every student practical projects, clear guidance, and habits they can use immediately.</p>
+      </div>
+    </section>
+
+    <section class="about-sec" aria-labelledby="believe-heading">
+      <h2 id="believe-heading">What we believe</h2>
+      <div class="about-grid">
+        <article class="about-card">
+          <span class="about-num">01</span>
+          <h3>Learn by doing</h3>
+          <p>For the things we have to learn before we can do them, we learn by doing them—through real projects, not passive memorization.</p>
+        </article>
+        <article class="about-card">
+          <span class="about-num">02</span>
+          <h3>Go beyond the book</h3>
+          <p>Grades matter, but money sense, communication, AI fluency, and curiosity decide how students thrive outside the classroom.</p>
+        </article>
+        <article class="about-card">
+          <span class="about-num">03</span>
+          <h3>Build it with schools and parents</h3>
+          <p>Real change happens when students, parents, and educators work together with practical tools that fit everyday life.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-sec" aria-labelledby="where-heading">
+      <h2 id="where-heading">Where we are</h2>
+      <div class="about-grid">
+        <article class="about-step">
+          <span class="about-badge">1</span>
+          <h3>The idea</h3>
+          <p>Seeing bright Class 6–12 students graduate without basic money, tech, or communication skills.</p>
+        </article>
+        <article class="about-step">
+          <span class="about-badge">2</span>
+          <h3>The curriculum</h3>
+          <p>Designing 15+ hands-on skill tracks—from Money and Business to Python, AI, and Cybersecurity.</p>
+        </article>
+        <article class="about-step">
+          <span class="about-badge">3</span>
+          <h3>The platform &amp; journal</h3>
+          <p>Launching Offbook’s interactive learning app alongside weekly practical guides right here on the blog.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-sec" aria-labelledby="team-heading">
+      <h2 id="team-heading">Meet the team</h2>
+      <div class="about-grid">
+        <article class="about-team-card">
+          <div class="about-avatar" aria-hidden="true">AS</div>
+          <h3>Adhiraj Shahi</h3>
+          <p>Growth and Partnerships</p>
+        </article>
+        <article class="about-team-card">
+          <div class="about-avatar" aria-hidden="true">DR</div>
+          <h3>Dhruv Rajput</h3>
+          <p>Technology and Operations</p>
+        </article>
+        <article class="about-team-card">
+          <div class="about-avatar" aria-hidden="true">SS</div>
+          <h3>Sudhanshu Sudhakar</h3>
+          <p>Strategy and Operations</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-cta" aria-labelledby="demo-heading">
+      <h2 id="demo-heading">Want Offbook in your school?</h2>
+      <p>Tell us about your school and we’ll set up a live walkthrough for your teachers and students.</p>
+      <a class="btn" href="login.html">Get started →</a>
+    </section>
+  </div>
+</main>
 <script src="js/data.js"></script>
 <script src="js/common.js" data-root=""></script>
 </body>
