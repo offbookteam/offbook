@@ -1,0 +1,33 @@
+# Offbook
+
+> Offbook is a practical life-skills learning platform for students in Classes 6-12 across India. Learn money, AI, communication, business, tech, and thinking skills by doing.
+
+- Website: https://offbook.co.in/
+- Curriculum (9 Zones): https://offbook.co.in/tracks.html
+- Blog: https://offbook.co.in/blog/
+- About: https://offbook.co.in/about.html
+- For Parents: https://offbook.co.in/parents.html
+- Pricing: https://offbook.co.in/pricing.html
+- FAQ: https://offbook.co.in/faq.html
+- Newsletter: https://offbook.co.in/newsletter.html
+
+## Core Curriculum (9 Zones, One Road Ahead)
+- Leaders' Peak: Thinking & Personal Effectiveness
+- Cyber Cove: Digital Foundations & Safety
+- Code Canyon: Coding & Building
+- Bot Bay: AI & Data
+- Puzzle Peaks: Math & Logic
+- Founders' Forge: Business, Money & Leadership
+- Discovery Delta: Science, Health & Sustainability
+- Voice Valley: Creativity, Language & Society
+- Launchpad: Career & Capstone
+
+## Blog Categories
+- Money Skills: https://offbook.co.in/blog/category/money-skills/
+- AI Skills: https://offbook.co.in/blog/category/ai-skills/
+- Life Skills: https://offbook.co.in/blog/category/life-skills/
+- Communication Skills: https://offbook.co.in/blog/category/communication-skills/
+- Business Skills: https://offbook.co.in/blog/category/business-skills/
+- Tech Skills: https://offbook.co.in/blog/category/tech-skills/
+- Thinking & Leadership: https://offbook.co.in/blog/category/thinking-leadership/
+- For Parents: https://offbook.co.in/blog/category/for-parents/
